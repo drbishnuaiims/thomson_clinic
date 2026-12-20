@@ -500,6 +500,41 @@ body.tc-not-found-page {
     flex-direction: column;
     gap: 8px;
   }
+
+  .doctor-intro {
+    grid-template-columns: 86px minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .doctor-intro > .photo-container {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .doctor-intro > .photo-container + div {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .doctor-intro > .profile-qr-share-wrap {
+    display: contents;
+  }
+
+  .doctor-intro .profile-qr-share-wrap .profile-qr {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+    width: auto;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+    padding: 8px;
+  }
+
+  .doctor-intro .profile-qr-share-wrap .profile-share-wrap {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
