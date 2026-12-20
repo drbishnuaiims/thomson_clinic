@@ -20,7 +20,9 @@
     ["Dr. Jyoti R. Senapati · Orthopaedics", "dr-jyoti-senapati-consultant-orthopedic-surgeon-sports-medicine-arthroscopy-bhubaneswar-chennai"],
     ["Dr. Byomakesh Dikshit · Cardiology", "dr-byomakesh-dikshit-senior-consultant-cardiologist-bhubaneswar"],
     ["Dr. Debasish Prusty · Pediatrics", "dr-debasish-prusty-consultant-pediatrician-bhubaneswar"],
+    ["Dr. Deepak Kumar Panigrahi · General Medicine", "dr-deepak-kumar-panigrahi-senior-consultant-general-medicine-burla"],
     ["Dr. Thitta Mohanty · Respiratory Medicine", "dr-thitta-mohanty-professor-respiratory-medicine-pgimer-capital-hospital-bhubaneswar"],
+    ["Dr. Sunil Jaiswal · Surgical Oncology", "dr-sunil-jaiswal-senior-consultant-oncosurgery-kims-cancer-hospital-bhubaneswar"],
   ];
   const header = document.createElement("header");
 
