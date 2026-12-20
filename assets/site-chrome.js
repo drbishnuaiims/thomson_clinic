@@ -211,4 +211,35 @@
     script.dataset.whatsappNumber = "919438450966";
     document.body.appendChild(script);
   }
+
+  document.querySelectorAll("[data-qr-instructions]").forEach((instructions) => {
+    const message = instructions.querySelector(".qr-instructions-message");
+    const toggle = instructions.querySelector("[data-qr-instructions-toggle]");
+    if (!message || !toggle) {
+      throw new Error("QR instructions require a message and toggle button.");
+    }
+
+    const collapse = () => {
+      instructions.classList.remove("is-expanded");
+      message.setAttribute("aria-hidden", "true");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Show QR code instructions");
+    };
+
+    let collapseTimer;
+    toggle.addEventListener("click", () => {
+      if (instructions.classList.contains("is-expanded")) {
+        window.clearTimeout(collapseTimer);
+        collapse();
+        return;
+      }
+
+      window.clearTimeout(collapseTimer);
+      instructions.classList.add("is-expanded");
+      message.setAttribute("aria-hidden", "false");
+      toggle.setAttribute("aria-expanded", "true");
+      toggle.setAttribute("aria-label", "Hide QR code instructions");
+      collapseTimer = window.setTimeout(collapse, 3000);
+    });
+  });
 })();

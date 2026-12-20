@@ -490,6 +490,155 @@ body.tc-not-found-page {
   }
 }
 
+  .profile-qr {
+    width: 92px;
+  }
+
+  .qr-instructions {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .qr-instructions-message {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(220px, calc(100vw - 32px));
+    padding: 10px 12px;
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-radius: 15px;
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .14);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    color: var(--text-secondary);
+    font-size: 11px;
+    line-height: 1.45;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-4px) scale(.98);
+    transform-origin: top right;
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+  }
+
+  .qr-instructions.is-expanded .qr-instructions-message {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+
+  .qr-instructions-toggle {
+    display: flex;
+    width: 24px;
+    height: 18px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background-color .2s ease;
+  }
+
+  .qr-instructions-toggle:hover {
+    background: rgba(0, 0, 0, .06);
+  }
+
+  .qr-instructions-toggle svg {
+    transition: transform .2s ease;
+  }
+
+  .qr-instructions.is-expanded .qr-instructions-toggle svg {
+    transform: rotate(180deg);
+  }
+
+  .qr-instructions-toggle:focus-visible {
+    outline: 2px solid rgba(29, 155, 240, .45);
+    outline-offset: 2px;
+  }
+
+  .qr-instructions-toggle svg {
+    display: block;
+    width: 12px;
+    height: 12px;
+  }
+
+  @media (max-width: 900px) {
+    .doctor-intro {
+      align-items: start;
+    }
+
+    .doctor-intro > .photo-container {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .doctor-intro > .photo-container + div {
+      grid-column: 1 / -1;
+      grid-row: 2;
+    }
+
+    .doctor-intro > .profile-qr-share-wrap {
+      display: contents;
+    }
+
+    .doctor-intro .profile-qr-share-wrap .profile-qr {
+      grid-column: 2;
+      grid-row: 1;
+      justify-self: end;
+      width: 92px;
+    }
+
+    .doctor-intro .profile-share-wrap {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      width: calc(25% - 2px);
+      min-width: 0;
+      justify-self: end;
+      align-items: stretch;
+    }
+
+    .doctor-intro > .primary-button {
+      grid-column: 1 / -1;
+      grid-row: 3;
+      width: calc(75% - 6px);
+      justify-self: start;
+      margin: 0;
+    }
+
+    .doctor-intro .profile-share-button {
+      width: 100%;
+      min-height: 45px;
+      gap: 4px;
+      padding: 0 4px;
+      font-size: 12px;
+    }
+
+    .doctor-intro .profile-share-icon {
+      width: 18px;
+      height: 18px;
+      flex-basis: 18px;
+    }
+
+    .doctor-intro .profile-share-options {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: min(200px, calc(100vw - 40px));
+      margin-top: 0;
+    }
+  }
+
 @media (max-width: 650px) {
   .tc-site-footer-grid {
     grid-template-columns: 1fr;
@@ -524,7 +673,7 @@ body.tc-not-found-page {
     grid-column: 2;
     grid-row: 1;
     justify-self: end;
-    width: auto;
+    width: 92px;
     flex-direction: column;
     justify-content: center;
     gap: 0;
@@ -534,14 +683,28 @@ body.tc-not-found-page {
   .doctor-intro .profile-qr-share-wrap .profile-share-wrap {
     grid-column: 1 / -1;
     grid-row: 3;
+    justify-self: end;
+  }
+
+  .doctor-intro .profile-qr-share-wrap .profile-qr {
+    grid-row: 1;
+  }
+
+  .doctor-intro > .primary-button {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: start;
+    margin: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tc-site-header *,
   .tc-site-footer *,
-  .tc-not-found * {
-    scroll-behavior: auto;
+  .tc-not-found *,
+  .qr-instructions-message,
+  .qr-instructions-toggle,
+  .qr-instructions-toggle svg {
     transition-duration: .01ms;
   }
 }

@@ -3274,7 +3274,6 @@ a {
             <span class="profile-tag">
                 By appointment
             </span>
-
         </div>
 
     </div>
@@ -3291,6 +3290,30 @@ a {
                 id="doctorQR"
                 aria-label="QR code for this doctor profile"
             >
+            </div>
+
+            <div class="qr-instructions" data-qr-instructions>
+                <div
+                    class="qr-instructions-message"
+                    id="qrInstructionsMessage"
+                    aria-live="polite"
+                    aria-hidden="true"
+                >
+                    Doctor's profile QR code — scan or take a screenshot.
+                </div>
+
+                <button
+                    class="qr-instructions-toggle"
+                    type="button"
+                    data-qr-instructions-toggle
+                    aria-label="Show QR code instructions"
+                    aria-expanded="false"
+                    aria-controls="qrInstructionsMessage"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                    </svg>
+                </button>
             </div>
 
         </div>
