@@ -18,6 +18,7 @@
     ["Dr. Aswini Kumar Panigrahi · Nephrology", "dr-aswini-kumar-panigrahi-senior-consultant-nephrologist-apollo-hospital-hyderabad"],
     ["Dr. Bishnu Prasad Sahoo · Neuropsychiatry", "dr-bishnu-prasad-sahoo-neuropsychiatrist-aiims-bhubaneswar"],
     ["Dr. Jyoti R. Senapati · Orthopaedics", "dr-jyoti-senapati-consultant-orthopedic-surgeon-sports-medicine-arthroscopy-bhubaneswar-chennai"],
+    ["Dr. Purbasha Mitra · Neuropsychiatry", "dr-purbasha-mitra-consultant-neuropsychiatrist-aiims-bhubaneswar-nimhans-berhampore-west-bengal"],
     ["Dr. Byomakesh Dikshit · Cardiology", "dr-byomakesh-dikshit-senior-consultant-cardiologist-bhubaneswar"],
     ["Dr. Debasish Prusty · Pediatrics", "dr-debasish-prusty-consultant-pediatrician-bhubaneswar"],
     ["Dr. Deepak Kumar Panigrahi · General Medicine", "dr-deepak-kumar-panigrahi-senior-consultant-general-medicine-burla"],

@@ -4774,7 +4774,7 @@ Explore mental healthcare →
 <div class="cn-grid">
 <div class="cn-department-label"><i></i>Clinical departments</div>
 <div class="cn-marquee" aria-hidden="true">
-<div class="cn-track"><span class="cn-department"><i></i>Psychiatry</span><span class="cn-department"><i></i>Psychology</span><span class="cn-department"><i></i>Psychosocial care</span><span class="cn-department"><i></i>Neurology</span><span class="cn-department"><i></i>Oncology</span><span class="cn-department"><i></i>Nephrology</span><span class="cn-department"><i></i>Psychiatry</span><span class="cn-department"><i></i>Psychology</span><span class="cn-department"><i></i>Psychosocial care</span><span class="cn-department"><i></i>Neurology</span><span class="cn-department"><i></i>Oncology</span><span class="cn-department"><i></i>Nephrology</span></div>
+<div class="cn-track"><span class="cn-department"><i></i>Psychiatry</span><span class="cn-department"><i></i>Psychology</span><span class="cn-department"><i></i>Psychosocial care</span><span class="cn-department"><i></i>Neurology</span><span class="cn-department"><i></i>Radiation Oncology</span><span class="cn-department"><i></i>Surgical Oncology</span><span class="cn-department"><i></i>Nephrology</span><span class="cn-department"><i></i>Psychiatry</span><span class="cn-department"><i></i>Psychology</span><span class="cn-department"><i></i>Psychosocial care</span><span class="cn-department"><i></i>Neurology</span><span class="cn-department"><i></i>Radiation Oncology</span><span class="cn-department"><i></i>Surgical Oncology</span><span class="cn-department"><i></i>Nephrology</span></div>
 </div>
 <div class="cn-marquee cn-reverse" aria-hidden="true">
 <div class="cn-track"><span class="cn-department"><i></i>Internal medicine</span><span class="cn-department"><i></i>Diabetes &amp; metabolic</span><span class="cn-department"><i></i>Cardiology</span><span class="cn-department"><i></i>Pediatrics</span><span class="cn-department"><i></i>Pulmonology</span><span class="cn-department"><i></i>Gastroenterology</span><span class="cn-department"><i></i>Endocrinology</span><span class="cn-department"><i></i>Rheumatology</span><span class="cn-department"><i></i>Orthopedics</span><span class="cn-department"><i></i>Urology</span><span class="cn-department"><i></i>Ophthalmology</span><span class="cn-department"><i></i>ENT</span><span class="cn-department"><i></i>Internal medicine</span><span class="cn-department"><i></i>Diabetes &amp; metabolic</span><span class="cn-department"><i></i>Cardiology</span><span class="cn-department"><i></i>Pediatrics</span><span class="cn-department"><i></i>Pulmonology</span><span class="cn-department"><i></i>Gastroenterology</span><span class="cn-department"><i></i>Endocrinology</span><span class="cn-department"><i></i>Rheumatology</span><span class="cn-department"><i></i>Orthopedics</span><span class="cn-department"><i></i>Urology</span><span class="cn-department"><i></i>Ophthalmology</span><span class="cn-department"><i></i>ENT</span></div>
@@ -6282,6 +6282,18 @@ practice:"Pediatric clinics · Patia, Bhubaneswar",
 locations:["Patia","Barang","Bhubaneswar","Cuttack","CDA Sector 13","Nayapalli","Raghunathpur","Jajpur Road","online"],
 keywords:["pediatrics","pediatrician","paediatrician","child","children","newborn","newborn care","infant","adolescent","neonatal","asthma","respiratory infection","fever","infection","nutrition","growth","development","developmental delay","ADHD","autism","seizure","immunization","vaccination","MKCG Medical College","Nazareth Hospital"]
 },
+"dr-deepak-kumar-panigrahi-senior-consultant-general-medicine-burla":{
+specialty:"General Medicine",
+practice:"Sambalpur, Odisha",
+locations:["Sambalpur","Odisha","Burla","VIMSAR"],
+keywords:["general medicine","internal medicine","MD General Medicine","medical oncology","senior resident","assistant professor","VIMSAR","Burla"]
+},
+"dr-sunil-jaiswal-senior-consultant-oncosurgery-kims-cancer-hospital-bhubaneswar":{
+specialty:"Senior Consultant Surgical Oncologist & HOD",
+practice:"KIMS Cancer Centre, Bhubaneswar",
+locations:["Bhubaneswar","KIMS Cancer Centre","KIMS Cancer Hospital","Odisha"],
+keywords:["surgical oncology","cancer surgery","oncological surgery","head and neck cancer","breast cancer","gastrointestinal cancer","gynaecological cancer","bone and soft tissue tumours","thoracic tumours","genitourinary tumours","oncoplastic reconstruction","MBBS","MS General Surgery","DNB Surgical Oncology","VSS Medical College","SCB Medical College","Prince Aly Khan Hospital","IGMC Nagpur","DMIMS Wardha","AMRI","Apollo Hospitals"]
+},
 "dr-thitta-mohanty-professor-respiratory-medicine-pgimer-capital-hospital-bhubaneswar":{
 specialty:"Professor & Head · Respiratory Medicine",
 practice:"PGIMER & Capital Hospital",
@@ -6864,7 +6876,12 @@ inputmode="numeric"
 <option>Cardiologist</option>
 <option>Nephrologist</option>
 <option>Oncologist</option>
+<option>Radiation Oncologist</option>
+<option>Surgical Oncologist</option>
 <option>Medicine Specialist</option>
+<option>General Medicine Specialist</option>
+<option>Pediatrician</option>
+<option>Respiratory Medicine / Pulmonologist</option>
 <option>Diabetes Specialist</option>
 <option>Metabolic Health Specialist</option>
 <option>Obesity Medicine Specialist</option>
@@ -6957,16 +6974,21 @@ when you choose to continue to WhatsApp.
     const THOMSON_WHATSAPP = "919438450966";
 
     const professionalOptions = {
-      "Psychiatrist":["Any available psychiatrist", "Dr Bishnu Prasad Sahoo, Consultant Neuropsychiatrist"],
+      "Psychiatrist":["Any available psychiatrist", "Dr Bishnu Prasad Sahoo, Consultant Neuropsychiatrist", "Dr Purbasha Mitra, Consultant Neuropsychiatrist, NIMHANS & AIIMS Bhubaneswar"],
       "Psychologist / Therapist":["Any available psychologist / therapist", "Dr Anushree Mishra, Clinical Psychologist, AIIMS Bhubaneswar"],
       "Psychiatric Social Worker":["Any available psychiatric social worker", "Miss Kavya Parayil, Psychiatric Social Worker, Bengaluru"],
       "Neurologist":["Any available neurologist"],
       "Orthopaedic Surgeon":["Any available orthopaedic surgeon", "Dr Jyoti R. Senapati, Consultant Orthopaedic Surgeon, Arthroscopy & Sports Medicine"],
       "Dermatologist":["Any available dermatologist", "Dr Anil Kumar Bhoi, Consultant Dermatologist, UCMS & AIIMS Delhi, Lucknow"],
-      "Cardiologist":["Any available cardiologist", "Dr Byomakesh Dixit, Consultant Cardiologist, Apollo Hospitals Bhubaneswar"],
+      "Cardiologist":["Any available cardiologist", "Dr Byomakesh Dikshit, Consultant Cardiologist, Apollo Hospitals Bhubaneswar"],
       "Nephrologist":["Any available nephrologist", "Dr Aswini Kumar Panigrahi, Consultant Nephrologist, Apollo Hospitals Hyderabad"],
       "Oncologist":["Any available oncologist", "Dr Asit Kumar Mohanty, Consultant Oncologist, HOD, KIMS Cancer Center Bhubaneswar", "Dr Antaryami Sahoo, Consultant Oncologist, Capital Hospital  Bhubaneswar"],
+      "Radiation Oncologist":["Any available radiation oncologist", "Dr Asit Kumar Mohanty, Senior Consultant & HOD, Radiation Oncology, KIMS Cancer Center Bhubaneswar", "Dr Antaryami Sahoo, Senior Consultant, Radiation Oncology, Capital Hospital Bhubaneswar"],
+      "Surgical Oncologist":["Any available surgical oncologist", "Dr Sunil Jaiswal, Senior Consultant Surgical Oncologist & HOD, KIMS Cancer Centre Bhubaneswar"],
       "Medicine Specialist":["Any available medicine specialist"],
+      "General Medicine Specialist":["Any available general medicine specialist", "Dr Deepak Kumar Panigrahi, Senior Consultant, General Medicine, Sambalpur"],
+      "Pediatrician":["Any available pediatrician", "Dr Debasish Prusty, Consultant Pediatrician, Bhubaneswar"],
+      "Respiratory Medicine / Pulmonologist":["Any available respiratory medicine specialist / pulmonologist", "Dr Thitta Mohanty, Professor & Head, Respiratory Medicine, PGIMER & Capital Hospital Bhubaneswar"],
       "Diabetes Specialist":["Any available diabetes specialist"],
       "Metabolic Health Specialist":["Any available metabolic health specialist"],
       "Obesity Medicine Specialist":["Any available obesity medicine specialist"]
