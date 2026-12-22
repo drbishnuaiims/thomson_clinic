@@ -106,18 +106,20 @@
         var wrap = el("span", "rec-face", initials);
         var img = el("img");
         img.alt = "";
+        img.hidden = true;
+        img.dataset.photoSrc = "../" + doctor.folder + "/" + doctor.photo;
         img.onerror = function () { img.remove(); };
-        img.src = "../" + doctor.folder + "/" + doctor.photo;
         wrap.appendChild(img);
         return wrap;
     }
 
     var box = el("div", "rec");
     var inner = el("div", "rec-in");
-    var head = el("button", "rec-head");
-    head.type = "button";
-    head.setAttribute("aria-expanded", "false");
-    head.setAttribute("aria-controls", "recBody");
+    var head = el("div", "rec-head");
+    var expandButton = el("button", "rec-head-button");
+    expandButton.type = "button";
+    expandButton.setAttribute("aria-expanded", "false");
+    expandButton.setAttribute("aria-controls", "recBody");
 
     var stack = el("span", "rec-stack");
     doctors.slice(0, 3).forEach(function (doctor) { stack.appendChild(face(doctor)); });
@@ -125,17 +127,30 @@
     var title = el("span", "rec-title", "Peer Recommendations");
     title.appendChild(el("small", "", "Recommended by " + doctors.length + " fellow " +
         (doctors.length === 1 ? "doctor" : "doctors")));
-    head.appendChild(stack);
-    head.appendChild(title);
+    expandButton.appendChild(title);
 
     var toggle = el("span", "rec-toggle");
     toggle.setAttribute("aria-hidden", "true");
     toggle.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    head.appendChild(toggle);
+    expandButton.appendChild(toggle);
 
     var body = el("div", "rec-body");
     body.id = "recBody";
     var clip = el("div", "rec-clip");
+    var photoControl = el("label", "rec-photo-control");
+    photoControl.appendChild(el("span", "rec-photo-label", "Show fellow doctors' photos"));
+    var photoCheckbox = el("input", "rec-photo-checkbox");
+    photoCheckbox.type = "checkbox";
+    photoCheckbox.setAttribute("aria-label", "Load peer recommendation doctor photos");
+    var photoSwitch = el("span", "rec-photo-switch");
+    photoSwitch.setAttribute("aria-hidden", "true");
+    photoControl.appendChild(photoCheckbox);
+    photoControl.appendChild(photoSwitch);
+    var photoHint = el("div", "rec-photo-hint",
+        "Slow connection? Turn off photos to save data and improve page loading speed.");
+    photoHint.hidden = true;
+    photoHint.setAttribute("role", "status");
+    photoHint.setAttribute("aria-live", "polite");
     var list = el("div", "rec-list");
 
     doctors.forEach(function (doctor, index) {
@@ -153,14 +168,37 @@
         list.appendChild(row);
     });
 
+    photoCheckbox.addEventListener("change", function () {
+        var enabled = photoCheckbox.checked;
+        photoHint.hidden = !enabled;
+        box.querySelectorAll(".rec-face img").forEach(function (img) {
+            if (enabled) {
+                if (!img.dataset.loaded) {
+                    img.src = img.dataset.photoSrc;
+                    img.dataset.loaded = "true";
+                }
+                img.hidden = false;
+            } else {
+                img.hidden = true;
+            }
+        });
+    });
+
+    var heading = el("div", "rec-heading");
+    heading.appendChild(expandButton);
+    heading.appendChild(photoControl);
+    heading.appendChild(photoHint);
+    head.appendChild(stack);
+    head.appendChild(heading);
+
     clip.appendChild(list);
     body.appendChild(clip);
     inner.appendChild(head);
     inner.appendChild(body);
     box.appendChild(inner);
 
-    head.addEventListener("click", function () {
-        head.setAttribute("aria-expanded", box.classList.toggle("open"));
+    expandButton.addEventListener("click", function () {
+        expandButton.setAttribute("aria-expanded", box.classList.toggle("open"));
     });
     box.addEventListener("click", function (event) { event.stopPropagation(); });
 
