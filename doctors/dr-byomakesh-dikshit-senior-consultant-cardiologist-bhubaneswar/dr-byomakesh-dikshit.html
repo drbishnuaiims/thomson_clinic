@@ -173,7 +173,7 @@ a.rec-doc:hover{box-shadow:0 8px 22px #1b47781a}
     doctors.slice(0, 3).forEach(function (d) { stack.appendChild(face(d)); });
 
     var title = el("span", "rec-title", "Peer Recommendations");
-    title.appendChild(el("small", "", "Recommended by " + doctors.length + (doctors.length === 1 ? " fellow doctor" : " fellow doctors")));
+    title.appendChild(el("small", "", "Recommended by " + doctors.length + (doctors.length === 1 ? " doctor" : " doctors")));
 
     var expandLabel = el("span", "rec-expand-label", "View list");
     title.appendChild(expandLabel);

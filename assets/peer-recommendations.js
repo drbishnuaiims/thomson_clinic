@@ -125,7 +125,7 @@
     doctors.slice(0, 3).forEach(function (doctor) { stack.appendChild(face(doctor)); });
 
     var title = el("span", "rec-title", "Peer Recommendations");
-    title.appendChild(el("small", "", "Recommended by " + doctors.length + " fellow " +
+    title.appendChild(el("small", "", "Recommended by " + doctors.length + " " +
         (doctors.length === 1 ? "doctor" : "doctors")));
     var expandLabel = el("span", "rec-expand-label", "View list");
     title.appendChild(expandLabel);
