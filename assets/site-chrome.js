@@ -43,7 +43,6 @@
       </div>
       <nav class="tc-site-nav" aria-label="Main navigation">
         <button class="tc-site-nav-cta" type="button">Book consultation</button>
-        <a href="${sectionUrl("professionals")}">Professionals</a>
         <a href="${sectionUrl("faq")}">FAQ</a>
         <div class="tc-site-nav-dropdown">
           <a href="${blogUrl}">Blog</a>
@@ -52,8 +51,8 @@
             <a href="${blogUrl}">Patient Stories</a>
           </div>
         </div>
-        <button class="tc-site-join-trigger" type="button">Join our team</button>
-        <button class="tc-site-community-trigger community-clinic-trigger" type="button">Start your community/rural clinic</button>
+        <button class="tc-site-join-trigger" type="button">Join us</button>
+        <button class="tc-site-community-trigger community-clinic-trigger" type="button">Start a clinic</button>
       </nav>
       <button class="tc-site-menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
     </div>
