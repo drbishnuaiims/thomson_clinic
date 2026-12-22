@@ -127,6 +127,8 @@
     var title = el("span", "rec-title", "Peer Recommendations");
     title.appendChild(el("small", "", "Recommended by " + doctors.length + " fellow " +
         (doctors.length === 1 ? "doctor" : "doctors")));
+    var expandLabel = el("span", "rec-expand-label", "View list");
+    title.appendChild(expandLabel);
     expandButton.appendChild(title);
 
     var toggle = el("span", "rec-toggle");
@@ -138,7 +140,7 @@
     body.id = "recBody";
     var clip = el("div", "rec-clip");
     var photoControl = el("label", "rec-photo-control");
-    photoControl.appendChild(el("span", "rec-photo-label", "Show fellow doctors' photos"));
+    photoControl.appendChild(el("span", "rec-photo-label", "Load doctor photos"));
     var photoCheckbox = el("input", "rec-photo-checkbox");
     photoCheckbox.type = "checkbox";
     photoCheckbox.setAttribute("aria-label", "Load peer recommendation doctor photos");
@@ -198,7 +200,9 @@
     box.appendChild(inner);
 
     expandButton.addEventListener("click", function () {
-        expandButton.setAttribute("aria-expanded", box.classList.toggle("open"));
+        var isOpen = box.classList.toggle("open");
+        expandButton.setAttribute("aria-expanded", isOpen);
+        expandLabel.textContent = isOpen ? "Hide list" : "View list";
     });
     box.addEventListener("click", function (event) { event.stopPropagation(); });
 
