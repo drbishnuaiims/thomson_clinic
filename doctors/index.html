@@ -459,7 +459,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(64,88,103,.45); 
             <label>Your name<input id="fName" type="text" autocomplete="name" required></label>
             <label>Mobile number<input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" required></label>
             <div class="form-row">
-                <label>City<select id="fCity"></select></label>
+                <label>Practice location<select id="fCity"></select></label>
                 <label>Consultation<select id="fMode"></select></label>
             </div>
             <label>Preferred date<input id="fDate" type="date" required></label>
@@ -480,6 +480,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(64,88,103,.45); 
     const doctors = [
         { name: 'Dr. Antaryami Sahoo', role: 'Senior Consultant', org: 'Capital Hospital', specialty: 'Radiation Oncology', cities: ['Bhubaneswar', 'Puri'], online: false, folder: 'dr-antaryami-sahoo-senior-consultant–radiation-oncology-capital-hospital-bhubaneswar' },
         { name: 'Dr. Anushree Mishra', role: 'Consultant Psychologist & Therapist', org: 'AIIMS Bhubaneswar', specialty: 'Psychology', cities: ['Bhubaneswar'], online: true, folder: 'dr-anushree-mishra-clinical-psychologist-aiims-bhubaneswar' },
+        { name: 'Dr. Anil Kumar Bhoi', role: 'Consultant Dermatologist', org: 'Thomson Clinic', specialty: 'Dermatology', cities: ['Lucknow'], online: false, modes: ['Confirm with clinic'], folder: 'dr-anil-kumar-bhoi-consultant-dermatology-ucsm-aiims-delhi-lucknow', photo: 'dr-anil-kumar-bhoi-consultant-dermatology-ucsm-aiims-delhi-lucknow/dr-anil-kumar-bhoi.png', searchTerms: ['skin', 'hair', 'nail', 'skin infections', 'bacterial skin infections', 'viral skin infections', 'fungal skin infections', 'urticaria', 'allergy', 'vitiligo', 'psoriasis', 'acne', 'male pattern hair loss', 'female pattern hair loss', 'patchy hair loss', 'pigmentation', 'medical anti-ageing', 'nail disease', 'sexually transmitted diseases', 'syphilis', 'urethral discharge', 'MD Dermatology Venereology and Leprosy', 'UCMS', 'GTB Hospital Delhi', 'AIIMS Delhi', 'Senior Residency', 'Nail Society of India', 'NSI', 'Onychocon', 'IJDVL'] },
         { name: 'Dr. Asit Kumar Mohanty', role: 'Senior Consultant & HOD', org: 'KIMS Cancer Center', specialty: 'Radiation Oncology', cities: ['Bhubaneswar', 'Balasore', 'Bolangir', 'Cuttack', 'Sambalpur'], online: true, folder: 'dr-asit-kumar-mohanty-senior-consultant-hod-radiation-oncology-kims-bhubaneswar' },
         { name: 'Dr. Aswini Kumar Panigrahi', role: 'Senior Nephrologist', org: 'Apollo Hospitals', specialty: 'Nephrology', cities: ['Hyderabad'], online: false, folder: 'dr-aswini-kumar-panigrahi-senior-consultant-nephrologist-apollo-hospital-hyderabad' },
         { name: 'Dr. Bishnu Prasad Sahoo', role: 'Consultant Neuropsychiatrist', org: 'Thomson Clinic', specialty: 'Psychiatry', cities: ['Bhubaneswar', 'Puri'], online: true, folder: 'dr-bishnu-prasad-sahoo-neuropsychiatrist-aiims-bhubaneswar' },
@@ -537,7 +538,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(64,88,103,.45); 
                     <span class="org-label">${escapeHtml(d.org)}</span>
                     <h2 class="card-name">${escapeHtml(d.name)}</h2>
                     <p class="card-role">${escapeHtml(d.role)}</p>
-                    <p class="card-org">${escapeHtml(d.specialty)} · ${escapeHtml(d.cities[0])}${d.cities.length > 1 ? ` +${d.cities.length - 1}` : ''}</p>
+                    <p class="card-org">${escapeHtml(d.specialty)}${d.cities.length ? ` · ${escapeHtml(d.cities[0])}${d.cities.length > 1 ? ` +${d.cities.length - 1}` : ''}` : ''}</p>
                     ${d.online ? '<span class="online-dot">Online available</span>' : ''}
                     <div class="card-actions">
                         <a class="btn btn-secondary" href="${profileUrl(d)}">Profile</a>
@@ -575,9 +576,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(64,88,103,.45); 
         selected = d;
         lastFocus = document.activeElement;
         $('sheetSub').textContent = `${d.name} · ${d.specialty}`;
-        $('fCity').innerHTML = d.cities.map((c) => `<option>${escapeHtml(c)}</option>`).join('');
+        const bookingLocations = d.cities.length ? d.cities : [d.bookingLocation || d.org];
+        $('fCity').innerHTML = bookingLocations.map((c) => `<option>${escapeHtml(c)}</option>`).join('');
         if (state.city && d.cities.includes(state.city)) $('fCity').value = state.city;
-        $('fMode').innerHTML = '<option>In-person</option>' + (d.online ? '<option>Online</option>' : '');
+        const modes = d.modes || ['In-person', ...(d.online ? ['Online'] : [])];
+        $('fMode').innerHTML = modes.map((mode) => `<option>${escapeHtml(mode)}</option>`).join('');
         const today = new Date();
         today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
         $('fDate').min = today.toISOString().slice(0, 10);

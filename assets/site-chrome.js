@@ -17,6 +17,7 @@
     ["Dr. Asit Kumar Mohanty · Radiation Oncology", "dr-asit-kumar-mohanty-senior-consultant-hod-radiation-oncology-kims-bhubaneswar"],
     ["Dr. Aswini Kumar Panigrahi · Nephrology", "dr-aswini-kumar-panigrahi-senior-consultant-nephrologist-apollo-hospital-hyderabad"],
     ["Dr. Bishnu Prasad Sahoo · Neuropsychiatry", "dr-bishnu-prasad-sahoo-neuropsychiatrist-aiims-bhubaneswar"],
+    ["Dr. Anil Kumar Bhoi · Dermatology · Lucknow", "dr-anil-kumar-bhoi-consultant-dermatology-ucsm-aiims-delhi-lucknow"],
     ["Dr. Jyoti R. Senapati · Orthopaedics", "dr-jyoti-senapati-consultant-orthopedic-surgeon-sports-medicine-arthroscopy-bhubaneswar-chennai"],
     ["Dr. Purbasha Mitra · Neuropsychiatry", "dr-purbasha-mitra-consultant-neuropsychiatrist-aiims-bhubaneswar-nimhans-berhampore-west-bengal"],
     ["Dr. Byomakesh Dikshit · Cardiology", "dr-byomakesh-dikshit-senior-consultant-cardiologist-bhubaneswar"],
