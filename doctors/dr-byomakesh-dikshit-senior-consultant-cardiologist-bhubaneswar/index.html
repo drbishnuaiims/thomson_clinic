@@ -5947,6 +5947,132 @@ document
 
 })();
 </script>
+<style>
+.rec{--e:cubic-bezier(.22,1,.36,1);grid-column:1/-1;width:100%;min-width:0;padding:1px;border-radius:26px;background:linear-gradient(135deg,#b9dcff,#e9eaf0 45%,#d9d2ff);box-shadow:0 8px 24px #1b47780f;transition:box-shadow .4s,transform .4s var(--e);animation:rec-in .7s var(--e) both}
+.rec:hover{transform:translateY(-2px);box-shadow:0 14px 34px #1b47781c}
+.rec-in{border-radius:25px;background:linear-gradient(180deg,#fff,#f8faff);overflow:hidden}
+.rec-head{width:100%;display:flex;align-items:center;gap:14px;padding:13px 14px;border:0;background:none;text-align:left;color:#171717;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.rec-head:active .rec-toggle{transform:scale(.9)}
+.rec-head:focus-visible,a.rec-doc:focus-visible{outline:3px solid #1d9bf066;outline-offset:-3px}
+.rec-stack{display:flex;flex:none}
+.rec-face{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;background:linear-gradient(145deg,#e3f0ff,#ece8ff);color:#33516e;font-size:13px;font-weight:700;box-shadow:0 0 0 2px #fff,0 3px 10px #00000018}
+.rec-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rec-stack .rec-face{transition:margin .4s var(--e);animation:rec-pop .6s var(--e) both}
+.rec-stack .rec-face+.rec-face{margin-left:-14px;animation-delay:.12s}
+.rec-head:hover .rec-face+.rec-face{margin-left:-8px}
+.rec-title{flex:1;min-width:0;font-size:15px;font-weight:650;letter-spacing:-.2px;line-height:1.3}
+.rec-title small{display:block;margin-top:2px;font-size:12px;font-weight:400;letter-spacing:0;color:#6e6e73}
+.rec-toggle{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;background:#eef5ff;color:#0a72d8;transition:transform .45s var(--e),background .3s,color .3s}
+.rec-toggle svg{width:18px;height:18px}
+.rec.open .rec-toggle{transform:rotate(180deg);background:#0a72d8;color:#fff}
+.rec-body{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s var(--e),visibility .5s}
+.rec.open .rec-body{grid-template-rows:1fr;visibility:visible}
+.rec-clip{min-height:0;overflow:hidden}
+.rec-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px;padding:2px 12px 12px}
+.rec-doc{display:flex;align-items:center;gap:13px;min-width:0;padding:13px;border-radius:18px;background:#fff;border:1px solid #e8ecf3;color:inherit;text-decoration:none;opacity:0;transform:translateY(12px) scale(.97);transition:opacity .3s,transform .45s var(--e),box-shadow .3s}
+.rec.open .rec-doc{opacity:1;transform:none;transition-delay:calc(var(--i)*70ms + 80ms)}
+a.rec-doc:hover{box-shadow:0 8px 22px #1b47781a}
+.rec-doc .rec-face{width:54px;height:54px}
+.rec-info{min-width:0}
+.rec-name{display:block;font-size:14px;font-weight:650;line-height:1.35}
+.rec-role{display:block;margin-top:2px;font-size:12px;line-height:1.4;color:#6e6e73}
+@keyframes rec-in{from{opacity:0;transform:translateY(10px)}}
+@keyframes rec-pop{from{opacity:0;transform:scale(.6)}}
+@media(max-width:600px){.rec,.rec:hover{transform:none}.rec-head{gap:11px;padding:11px}.rec-face{width:38px;height:38px}.rec-title{font-size:14px}.rec-title small{font-size:11px}.rec-list{padding:0 8px 8px;gap:8px}.rec-doc .rec-face{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.rec,.rec *{animation:none!important;transition:none!important}}
+</style>
+<script>
+(function () {
+    var doctors = [
+        {
+            name: "Dr. Asit Kumar Mohanty",
+            role: "Sr. Consultant & HOD – Radiation Oncology",
+            folder: "../dr-asit-kumar-mohanty-senior-consultant-hod-radiation-oncology-kims-bhubaneswar/",
+            profile: "../dr-asit-kumar-mohanty-senior-consultant-hod-radiation-oncology-kims-bhubaneswar/index.html",
+            photo: "dr-asit-kumar-mohanty.png"
+        },
+        {
+            name: "Dr. Aswini Kumar Panigrahi",
+            role: "Senior Nephrologist",
+            folder: "../dr-aswini-kumar-panigrahi-senior-consultant-nephrologist-apollo-hospital-hyderabad/",
+            profile: "../dr-aswini-kumar-panigrahi-senior-consultant-nephrologist-apollo-hospital-hyderabad/index.html",
+            photo: "dr-aswini-kumar-panigrahi.png"
+        }
+    ];
+
+    var hero = document.querySelector(".doctor-intro");
+    if (!hero || !doctors.length) return;
+
+    function el(tag, cls, text) {
+        var node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text) node.textContent = text;
+        return node;
+    }
+
+    function face(doc) {
+        var initials = doc.name.replace(/^Dr\.\s*/, "").split(" ")
+            .map(function (w) { return w[0]; }).slice(0, 2).join("");
+        var wrap = el("span", "rec-face", initials);
+        var img = el("img");
+        img.alt = "";
+        img.onerror = function () { img.remove(); };
+        img.src = doc.folder + doc.photo;
+        wrap.appendChild(img);
+        return wrap;
+    }
+
+    var box = el("div", "rec");
+    var head = el("button", "rec-head");
+    head.type = "button";
+    head.setAttribute("aria-expanded", "false");
+    head.setAttribute("aria-controls", "recBody");
+
+    var stack = el("span", "rec-stack");
+    doctors.slice(0, 3).forEach(function (d) { stack.appendChild(face(d)); });
+
+    var title = el("span", "rec-title", "Peer Recommendations");
+    title.appendChild(el("small", "", "Recommended by " + doctors.length + " fellow doctors"));
+
+    head.appendChild(stack);
+    head.appendChild(title);
+    head.insertAdjacentHTML("beforeend",
+        '<span class="rec-toggle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>');
+
+    var body = el("div", "rec-body");
+    body.id = "recBody";
+    var clip = el("div", "rec-clip");
+    var list = el("div", "rec-list");
+
+    doctors.forEach(function (d, i) {
+        var row = el("a", "rec-doc");
+        row.href = d.profile;
+        row.target = "_blank";
+        row.rel = "noopener";
+        row.style.setProperty("--i", i);
+        var info = el("span", "rec-info");
+        info.appendChild(el("span", "rec-name", d.name));
+        info.appendChild(el("span", "rec-role", d.role));
+        row.appendChild(face(d));
+        row.appendChild(info);
+        list.appendChild(row);
+    });
+
+    clip.appendChild(list);
+    body.appendChild(clip);
+    var inner = el("div", "rec-in");
+    inner.appendChild(head);
+    inner.appendChild(body);
+    box.appendChild(inner);
+
+    head.addEventListener("click", function () {
+        head.setAttribute("aria-expanded", box.classList.toggle("open"));
+    });
+    box.addEventListener("click", function (e) { e.stopPropagation(); });
+
+    hero.appendChild(box);
+})();
+</script>
 </body>
 
 </html>

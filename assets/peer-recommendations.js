@@ -1,0 +1,168 @@
+(function () {
+    var script = document.currentScript;
+    var hero = document.querySelector(".doctor-intro");
+
+    if (!script || !hero) {
+        console.error("Peer recommendations could not initialize on this profile.");
+        return;
+    }
+
+    var catalog = {
+        antaryami: {
+            name: "Dr. Antaryami Sahoo",
+            role: "Senior Consultant – Radiation Oncology",
+            folder: "dr-antaryami-sahoo-senior-consultant–radiation-oncology-capital-hospital-bhubaneswar",
+            photo: "dr-antaryami-sahoo.jpg"
+        },
+        anushree: {
+            name: "Dr. Anushree Mishra",
+            role: "Consultant Psychologist & Therapist",
+            folder: "dr-anushree-mishra-clinical-psychologist-aiims-bhubaneswar",
+            photo: "dr-anushree-mishra-clinical-psychologist.png"
+        },
+        asit: {
+            name: "Dr. Asit Kumar Mohanty",
+            role: "Sr. Consultant & HOD – Radiation Oncology",
+            folder: "dr-asit-kumar-mohanty-senior-consultant-hod-radiation-oncology-kims-bhubaneswar",
+            photo: "dr-asit-kumar-mohanty.png"
+        },
+        aswini: {
+            name: "Dr. Aswini Kumar Panigrahi",
+            role: "Senior Nephrologist",
+            folder: "dr-aswini-kumar-panigrahi-senior-consultant-nephrologist-apollo-hospital-hyderabad",
+            photo: "dr-aswini-kumar-panigrahi.png"
+        },
+        bishnu: {
+            name: "Dr. Bishnu Prasad Sahoo",
+            role: "Consultant Neuropsychiatrist",
+            folder: "dr-bishnu-prasad-sahoo-neuropsychiatrist-aiims-bhubaneswar",
+            photo: "dr-bishnu-prasad-sahoo.jpeg"
+        },
+        byomakesh: {
+            name: "Dr. Byomakesh Dikshit",
+            role: "Consultant Cardiologist",
+            folder: "dr-byomakesh-dikshit-senior-consultant-cardiologist-bhubaneswar",
+            photo: "dr-byomakesh-dikshit.png"
+        },
+        debasish: {
+            name: "Dr. Debasish Prusty",
+            role: "Consultant Pediatrician",
+            folder: "dr-debasish-prusty-consultant-pediatrician-bhubaneswar",
+            photo: "dr-debasish-prusty.png"
+        },
+        deepak: {
+            name: "Dr. Deepak Kumar Panigrahi",
+            role: "General Medicine",
+            folder: "dr-deepak-kumar-panigrahi-senior-consultant-general-medicine-burla",
+            photo: "dr-deepak-kumar-panigrahi.png"
+        },
+        jyoti: {
+            name: "Dr. Jyoti R. Senapati",
+            role: "Consultant Orthopaedic Surgeon",
+            folder: "dr-jyoti-senapati-consultant-orthopedic-surgeon-sports-medicine-arthroscopy-bhubaneswar-chennai",
+            photo: "dr-jyoti-senapati-orthopedician-arthroscopy-sports-medicine-chennai-bhubaneswar.jpeg"
+        },
+        purbasha: {
+            name: "Dr. Purbasha Mitra",
+            role: "Consultant Neuropsychiatrist",
+            folder: "dr-purbasha-mitra-consultant-neuropsychiatrist-aiims-bhubaneswar-nimhans-berhampore-west-bengal",
+            photo: "dr-purbasha-mitra.jpeg"
+        },
+        sunil: {
+            name: "Dr. Sunil Jaiswal",
+            role: "Senior Consultant Surgical Oncologist",
+            folder: "dr-sunil-jaiswal-senior-consultant-oncosurgery-kims-cancer-hospital-bhubaneswar",
+            photo: "dr-sunil-jaiswal.png"
+        },
+        thitta: {
+            name: "Dr. Thitta Mohanty",
+            role: "Professor & Head, Respiratory Medicine",
+            folder: "dr-thitta-mohanty-professor-respiratory-medicine-pgimer-capital-hospital-bhubaneswar",
+            photo: "dr-thitta-mohanty.png"
+        }
+    };
+
+    var recommendationIds = (script.getAttribute("data-recommendations") || "")
+        .split(",")
+        .map(function (id) { return id.trim(); })
+        .filter(Boolean);
+    var doctors = recommendationIds.map(function (id) { return catalog[id]; });
+
+    if (!doctors.length || doctors.some(function (doctor) { return !doctor; })) {
+        console.error("Peer recommendations contain no doctors or an unknown doctor ID.");
+        return;
+    }
+
+    function el(tag, cls, text) {
+        var node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    }
+
+    function face(doctor) {
+        var initials = doctor.name.replace(/^Dr\.\s*/, "").split(/\s+/)
+            .map(function (word) { return word[0]; }).slice(0, 2).join("");
+        var wrap = el("span", "rec-face", initials);
+        var img = el("img");
+        img.alt = "";
+        img.onerror = function () { img.remove(); };
+        img.src = "../" + doctor.folder + "/" + doctor.photo;
+        wrap.appendChild(img);
+        return wrap;
+    }
+
+    var box = el("div", "rec");
+    var inner = el("div", "rec-in");
+    var head = el("button", "rec-head");
+    head.type = "button";
+    head.setAttribute("aria-expanded", "false");
+    head.setAttribute("aria-controls", "recBody");
+
+    var stack = el("span", "rec-stack");
+    doctors.slice(0, 3).forEach(function (doctor) { stack.appendChild(face(doctor)); });
+
+    var title = el("span", "rec-title", "Peer Recommendations");
+    title.appendChild(el("small", "", "Recommended by " + doctors.length + " fellow " +
+        (doctors.length === 1 ? "doctor" : "doctors")));
+    head.appendChild(stack);
+    head.appendChild(title);
+
+    var toggle = el("span", "rec-toggle");
+    toggle.setAttribute("aria-hidden", "true");
+    toggle.innerHTML = '<svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    head.appendChild(toggle);
+
+    var body = el("div", "rec-body");
+    body.id = "recBody";
+    var clip = el("div", "rec-clip");
+    var list = el("div", "rec-list");
+
+    doctors.forEach(function (doctor, index) {
+        var row = el("a", "rec-doc");
+        row.href = "../" + doctor.folder + "/index.html";
+        row.target = "_blank";
+        row.rel = "noopener";
+        row.style.setProperty("--i", index);
+
+        var info = el("span", "rec-info");
+        info.appendChild(el("span", "rec-name", doctor.name));
+        info.appendChild(el("span", "rec-role", doctor.role));
+        row.appendChild(face(doctor));
+        row.appendChild(info);
+        list.appendChild(row);
+    });
+
+    clip.appendChild(list);
+    body.appendChild(clip);
+    inner.appendChild(head);
+    inner.appendChild(body);
+    box.appendChild(inner);
+
+    head.addEventListener("click", function () {
+        head.setAttribute("aria-expanded", box.classList.toggle("open"));
+    });
+    box.addEventListener("click", function (event) { event.stopPropagation(); });
+
+    hero.appendChild(box);
+})();
