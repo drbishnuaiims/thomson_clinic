@@ -14,6 +14,15 @@
     { name: 'Dr. Sunil Jaiswal', specialty: 'Senior Consultant Surgical Oncologist & HOD', practice: 'KIMS Cancer Centre, Bhubaneswar', locations: ['Bhubaneswar', 'KIMS Cancer Centre', 'KIMS Cancer Hospital', 'Odisha'], keywords: ['surgical oncology', 'cancer surgery', 'oncological surgery', 'head and neck cancer', 'breast cancer', 'gastrointestinal cancer', 'gynaecological cancer', 'bone and soft tissue tumours', 'thoracic tumours', 'genitourinary tumours', 'oncoplastic reconstruction', 'MBBS', 'MS General Surgery', 'DNB Surgical Oncology', 'VSS Medical College', 'SCB Medical College', 'Prince Aly Khan Hospital', 'IGMC Nagpur', 'DMIMS Wardha', 'AMRI', 'Apollo Hospitals'], slug: 'dr-sunil-jaiswal-senior-consultant-oncosurgery-kims-cancer-hospital-bhubaneswar', image: 'dr-sunil-jaiswal.png' },
     { name: 'Dr. Thitta Mohanty', specialty: 'Professor & Head · Respiratory Medicine', practice: 'PGIMER & Capital Hospital', locations: ['Bhubaneswar', 'Capital Hospital', 'PGIMER', 'Odisha'], keywords: ['respiratory medicine', 'pulmonology', 'pulmonary', 'lung', 'chest', 'breathing', 'tuberculosis', 'TB', 'MDR-TB', 'drug resistant tuberculosis', 'chest disease', 'respiratory procedures', 'PGIMER', 'Capital Hospital', 'SCB Medical College'], slug: 'dr-thitta-mohanty-professor-respiratory-medicine-pgimer-capital-hospital-bhubaneswar', image: 'card.jpg' }
   ].map(profile => ({ ...profile, href: `/doctors/${profile.slug}/`, image: `/doctors/${profile.slug}/${profile.image}` }));
+  profiles.push({
+    name: 'Phulbani Neuropsychiatry e-Clinic',
+    specialty: 'Community Neuropsychiatry e-Clinic',
+    practice: 'Thomson Clinic · Phulbani and Kandhamal',
+    locations: ['Phulbani', 'Kandhamal', 'Odisha'],
+    keywords: ['community clinic', 'neuropsychiatry', 'psychiatry', 'neurology', 'mental health', 'brain', 'mind', 'outreach', 'e-clinic'],
+    href: '/community-clinics/phulbani/',
+    image: '/assets/thomson-clinic-logo-header.png'
+  });
 
   const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   const style = document.createElement('style');
@@ -33,7 +42,7 @@
     box.classList.toggle('has-query', Boolean(query));
     results.replaceChildren(); active = -1; search.removeAttribute('aria-activedescendant');
     if (!query) {
-      results.innerHTML = '<div class="doctor-search-empty">Search by doctor name, specialty, condition, hospital or location.</div>';
+      results.innerHTML = '<div class="doctor-search-empty">Search by doctor, clinic, specialty, condition, hospital or location.</div>';
       results.hidden = false; search.setAttribute('aria-expanded', 'true'); return;
     }
     const ignored = new Set(['a', 'an', 'and', 'at', 'by', 'dr', 'doctor', 'doctors', 'for', 'in', 'of', 'the', 'to']);
@@ -47,7 +56,7 @@
       if (normalize(doctor.practice).includes(query)) score += 8;
       return { doctor, score, matchedTokens, matchedDetails };
     }).filter(item => item.matchedTokens === tokens.length || (!tokens.length && item.score > 0)).filter(item => item.score > 0).sort((a, b) => b.score - a.score || a.doctor.name.localeCompare(b.doctor.name)).slice(0, 6);
-    if (!visible.length) { const empty = document.createElement('div'); empty.className = 'doctor-search-empty'; empty.textContent = 'No doctor profiles found. Try another name, specialty, condition or location.'; results.append(empty); }
+    if (!visible.length) { const empty = document.createElement('div'); empty.className = 'doctor-search-empty'; empty.textContent = 'No matching doctors or clinics found. Try another name, specialty, condition or location.'; results.append(empty); }
     else { const caption = document.createElement('div'); caption.className = 'doctor-search-caption'; caption.textContent = `${visible.length} matching ${visible.length === 1 ? 'profile' : 'profiles'}`; results.append(caption); visible.forEach(({ doctor, matchedDetails }, index) => { const link = document.createElement('a'); link.className = 'doctor-search-result'; link.id = `doctorSearchResult${index}`; link.href = doctor.href; link.setAttribute('role', 'option'); link.setAttribute('aria-selected', 'false'); const photo = document.createElement('img'); photo.src = doctor.image; photo.alt = doctor.name; photo.loading = 'lazy'; photo.decoding = 'async'; const copy = document.createElement('span'); copy.className = 'doctor-search-result-copy'; const name = document.createElement('span'); name.className = 'doctor-search-result-name'; name.textContent = doctor.name; const specialty = document.createElement('span'); specialty.className = 'doctor-search-result-specialty'; specialty.textContent = doctor.specialty; const meta = document.createElement('span'); meta.className = 'doctor-search-result-meta'; const practice = document.createElement('span'); practice.textContent = doctor.practice; meta.append(practice); matchedDetails.slice(0, 2).forEach(detail => { const match = document.createElement('span'); match.textContent = detail.value; meta.append(match); }); copy.append(name, specialty, meta); link.append(photo, copy); results.append(link); }); }
     results.hidden = false; search.setAttribute('aria-expanded', 'true');
   };

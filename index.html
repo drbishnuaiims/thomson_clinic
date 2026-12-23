@@ -4551,8 +4551,8 @@ Mental Health & Neuroscience e-Clinic
       class="doctor-search-input"
       id="doctorSearchInput"
       type="search"
-      placeholder="Search doctors, specialties, locations"
-      aria-label="Search doctor profiles"
+      placeholder="Search doctors, clinics, specialties, locations"
+      aria-label="Search doctors and clinics"
       aria-autocomplete="list"
       aria-controls="doctorSearchResults"
       aria-expanded="false"
@@ -4565,7 +4565,7 @@ Mental Health & Neuroscience e-Clinic
     class="doctor-search-results"
     id="doctorSearchResults"
     role="listbox"
-    aria-label="Doctor search results"
+    aria-label="Site search results"
     aria-live="polite"
     hidden
   ></div>
@@ -6355,6 +6355,17 @@ alt:image.alt||name
 };
 });
 
+doctorSearchProfiles.push({
+name:"Phulbani Neuropsychiatry e-Clinic",
+specialty:"Community Neuropsychiatry e-Clinic",
+practice:"Thomson Clinic · Phulbani and Kandhamal",
+locations:["Phulbani","Kandhamal","Odisha"],
+keywords:["community clinic","neuropsychiatry","psychiatry","neurology","mental health","brain","mind","outreach","e-clinic"],
+href:"/community-clinics/phulbani/",
+image:"/assets/thomson-clinic-logo-header.png",
+alt:"Thomson Clinic logo"
+});
+
 let activeDoctorSearchResult=-1;
 
 function closeDoctorSearch(){
@@ -6372,7 +6383,7 @@ activeDoctorSearchResult=-1;
 doctorSearchInput.removeAttribute("aria-activedescendant");
 
 if(!query){
-doctorSearchResults.innerHTML='<div class="doctor-search-empty">Search by doctor name, specialty, condition, hospital or location.</div>';
+doctorSearchResults.innerHTML='<div class="doctor-search-empty">Search by doctor, clinic, specialty, condition, hospital or location.</div>';
 doctorSearchResults.hidden=false;
 doctorSearchInput.setAttribute("aria-expanded","true");
 return;
@@ -6422,12 +6433,12 @@ const visibleResults=completeMatches.length?completeMatches:ranked;
 if(!visibleResults.length){
 const empty=document.createElement("div");
 empty.className="doctor-search-empty";
-empty.textContent="No doctor profiles found. Try another name, specialty, condition or location.";
+empty.textContent="No matching doctors or clinics found. Try another name, specialty, condition or location.";
 doctorSearchResults.appendChild(empty);
 }else{
 const caption=document.createElement("div");
 caption.className="doctor-search-caption";
-caption.textContent=`${visibleResults.length} matching ${visibleResults.length===1?"profile":"profiles"}`;
+caption.textContent=`${visibleResults.length} matching ${visibleResults.length===1?"result":"results"}`;
 doctorSearchResults.appendChild(caption);
 
 visibleResults.forEach(({doctor,matchedDetails},index)=>{
