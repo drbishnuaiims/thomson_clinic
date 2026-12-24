@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ESIC Drug Finder</title>
+<style>
+:root{color-scheme:light;--bg:#f2f2f7;--card:#fff;--text:#000;--sub:#6c6c70;--line:#d8d8dc;--fill:#7676801f;--pill:#fff;--blue:#0066d6;--green:#1d7a35;--orange:#a15c00;--red:#c4271d;--bar:#f2f2f7d9;--ease:cubic-bezier(.32,.72,0,1)}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#000;--card:#1c1c1e;--text:#fff;--sub:#98989f;--line:#38383a;--fill:#7676803d;--pill:#636366;--blue:#4aa3ff;--green:#30d158;--orange:#ff9f0a;--red:#ff6961;--bar:#000000d1}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))}
+.wrap{max-width:720px;margin:auto;padding:0 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bar);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:calc(14px + env(safe-area-inset-top,0px)) 0 10px}
+h1{font-size:32px;letter-spacing:-.02em;margin-bottom:8px}
+input{width:100%;border:0;border-radius:12px;background:var(--fill);color:var(--text);font:inherit;padding:10px 14px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:-1px}
+.seg{display:flex;overflow-x:auto;gap:2px;margin-top:10px;position:relative;scrollbar-width:none}
+.seg button{position:relative;z-index:1;flex:none;border:0;background:none;color:var(--text);font:500 14px/1 inherit;font-family:inherit;padding:9px 14px;border-radius:20px;cursor:pointer;transition:color .3s}
+.seg button[aria-pressed=true]{color:#fff}
+#ind{position:absolute;top:0;left:0;height:100%;border-radius:20px;background:#0066d6;transition:transform .45s var(--ease),width .45s var(--ease)}
+.alert{margin:12px 0;padding:12px 14px;border-radius:14px;background:var(--card);border-left:4px solid var(--red);font-size:15px}
+#count{color:var(--sub);font-size:13px;margin:12px 4px}
+h2{font-size:20px;margin:22px 4px 8px}
+.wrap{max-width:1080px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(164px,100%),1fr));gap:10px}
+h2{display:flex;align-items:center;gap:8px}h2 i{width:5px;height:20px;border-radius:3px;background:var(--h)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(176px,100%),1fr));gap:12px}
+.card{display:flex;flex-direction:column;min-width:0;padding:14px;border:1.5px solid var(--line);border-radius:22px;background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer;overflow-wrap:anywhere;transition:transform .35s var(--ease),border-color .25s,box-shadow .35s var(--ease)}
+.card:hover{transform:translateY(-4px);border-color:var(--h);box-shadow:0 14px 30px -12px #00000059}.card:active{transform:scale(.97)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:12px}
+.ico{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:12px;background:var(--h);color:#fff;box-shadow:inset 0 1px 0 #ffffff59;transition:transform .35s var(--ease)}
+.card:hover .ico{transform:scale(1.1) rotate(-6deg)}
+.ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:3px 9px;border:1px solid var(--line);border-radius:20px}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.card b{font-size:17px;line-height:1.22;letter-spacing:-.015em}
+.card small{color:var(--sub);font-size:13px;line-height:1.35;margin:4px 0 12px;flex:1}
+.foot{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column}
+.foot strong{font-size:14px;font-variant-numeric:tabular-nums}.foot em{font-style:normal;font-size:12px;color:var(--sub)}
+dialog{margin:auto;width:min(440px,calc(100% - 24px));max-height:85vh;border:1.5px solid var(--line);border-radius:28px;padding:22px;background:var(--card);color:var(--text);overflow-wrap:anywhere}
+dialog[open]{animation:pop .4s var(--ease)}dialog::backdrop{background:#0006;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.94)}}
+dl{margin:14px 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:.5px solid var(--line);font-size:15px}dt{color:var(--sub)}dd{text-align:right}
+dialog a{color:var(--blue)}.done{float:right;margin-left:12px;border:0;border-radius:20px;padding:6px 14px;background:var(--fill);color:var(--blue);font:inherit;font-weight:600;cursor:pointer}
+mark{background:#ffd60a66;color:inherit;border-radius:3px}
+.enter{animation:in .45s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+footer{color:var(--sub);font-size:13px;margin:24px 4px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+input{background:var(--card);border:1.5px solid var(--line);border-radius:16px}
+.seg button[aria-pressed=false]{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+.seg{gap:6px}#ind{background:#0066d6}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>Drug Finder</h1>
+<input id="q" type="search" placeholder="Search brand, generic or use" aria-label="Search drugs" autocomplete="off">
+<nav class="seg" id="seg" aria-label="Departments"><span id="ind"></span></nav>
+</div></header>
+<main class="wrap">
+<div class="alert"><b>Check before use:</b> the source list says “Clonidine 100 mg”. It should be <b>100 micrograms</b>.</div>
+<p id="count" aria-live="polite"></p>
+<div id="list"></div>
+<dialog id="sheet" aria-label="Drug details"></dialog>
+<footer>ESIC Medical College and Hospital new drug list, 12/12/26. Verified: composition seen on a public pharmacy listing. Standard: named on the list or a well-known brand, not re-checked. Probable and Unknown: confirm on the strip before prescribing.</footer>
+</main>
+<script>
+// Each line: brand|generic|status(c,s,p,u)|use or note
+const D={
+"Psychiatry":`Tab Haloperidol|Haloperidol (strength not stated)|s|First-generation antipsychotic: psychosis, mania, agitation
+Tab Rispond 4|Risperidone 4 mg|p|Antipsychotic. Monitor weight, glucose, lipids
+Tab Queser 25|Quetiapine 25 mg|p|Antipsychotic. Monitor metabolic profile
+Tab Floatin 20|Fluoxetine 20 mg|c|SSRI antidepressant: depression, OCD, panic. Caution with tramadol
+Tab Petril MD 0.25|Clonazepam 0.25 mg|c|Benzodiazepine: panic, anxiety, seizures
+Tab Topamed 50|Topiramate 50 mg|p|Antiepileptic; off-label in alcohol use
+Tab Bacfen 5 / 10|Baclofen|p|Off-label in alcohol relapse prevention
+Clonidine tablet|Clonidine 100 micrograms|s|Off-label in opioid withdrawal and ADHD
+Tab Spasrax|Chlordiazepoxide 5 mg + clidinium 2.5 mg|c|Gut antispasmodic. Not a substitute for chlordiazepoxide in alcohol withdrawal
+HYZ-25|Hydroxyzine or hydrochlorothiazide 25 mg|u|Two possible drugs. Confirm before use`,
+"Neurology":`Tab Levemex 250 / 500|Levetiracetam|c|Epilepsy (500 mg listing checked). Watch for irritability
+Tab GABA NT 100/10|Gabapentin + nortriptyline|p|Neuropathic pain. Fluoxetine raises nortriptyline levels`,
+"Diabetes":`Humalog|Insulin lispro|s|
+Humalog Mix 25|Lispro 25% + lispro protamine 75%|s|
+Humalog Mix 50|Lispro 50% + lispro protamine 50%|s|
+Apidra|Insulin glulisine|s|
+Tresiba|Insulin degludec|s|
+Ryzodeg|Degludec 70% + aspart 30%|s|
+Novomix 30|Aspart 30% + aspart protamine 70%|s|
+Rybelsus 3 / 7 mg|Oral semaglutide|s|
+Vildagliptin + Metformin|50 mg + 500 mg|s|
+Linares M|Linagliptin + metformin|c|2.5/500; a 5/500 version also exists
+Sitablis-M 50/1000|Sitagliptin + metformin|p|
+SVJAJ 50|Possibly a gliptin|u|
+Gliclazide MR 60|Gliclazide modified release|s|
+GP2 + Met 500|Glimepiride + metformin|p|`,
+"Heart & kidney":`Telmisartan 20 / Telma 40|Telmisartan|s|Hypertension
+Telma + HCTZ 40/12.5|Telmisartan + hydrochlorothiazide|s|Hypertension
+Telmisign AM|Telmisartan + amlodipine|p|Hypertension
+Cresar CT 40|Telmisartan + chlorthalidone|p|Hypertension
+Coversyl AM 4/5|Perindopril + amlodipine|s|
+Natrilam 1.5/5, 1.5/10|Indapamide SR + amlodipine|s|
+Triplixam|Perindopril + indapamide + amlodipine|s|
+Sacubsart 100|Sacubitril + valsartan|p|Heart failure
+Bisoheart 2.5 / 5|Bisoprolol|p|Beta blocker
+Labetamac 100|Labetalol 100 mg|p|
+CTD 6.25|Chlorthalidone 6.25 mg|s|
+BPZide 12.5|Thiazide, exact salt unconfirmed|u|
+Frusemide 40|Furosemide|s|Diuretic
+Aldostix|Furosemide 20 mg + spironolactone 50 mg|c|Diuretic
+Taurus 10|Possibly torsemide|u|
+Themidon|Trimetazidine|s|Angina
+Rosuvastatin 10 / 20|Rosuvastatin|s|Lipids
+Fenofibrate 200|Fenofibrate|s|Lipids`,
+"Blood":`Acenomac 2|Acenocoumarol 2 mg|p|Anticoagulant
+Heparin sodium inj|Heparin|s|Anticoagulant
+Enoxaparin 60 mg|Enoxaparin|s|Anticoagulant
+Darbepoetin alfa|Darbepoetin alfa|s|Anaemia of kidney disease
+Ferric Carboxymaltose inj|Ferric carboxymaltose|s|Intravenous iron
+Astyfer XT|Iron + folic acid|p|
+Folyact|Folic acid or L-methylfolate|u|`,
+"Infection & vaccines":`Covatil inj 1.5 g|Cefuroxime|p|Antibiotic
+Covatil CV|Cefuroxime + clavulanic acid|c|Antibiotic
+Augpen LB 625|Amoxicillin + clavulanic acid + lactobacillus|p|Antibiotic
+Amoxy 200 + Pot Clav syrup|Amoxicillin + clavulanic acid|s|Antibiotic
+Moxmentin dry syrup|Amoxicillin + clavulanic acid|p|Antibiotic
+Syncefix capsule|Cefixime|p|Antibiotic
+Cefixime suspension|Cefixime|s|Antibiotic
+Synpod capsule|Cefpodoxime|p|Antibiotic
+Cefpodoxime 100/5 ml|Cefpodoxime|s|Antibiotic
+Forcan 200|Fluconazole 200 mg|s|Antifungal. Raises quetiapine levels; QT risk
+Gardasil 9|9-valent HPV vaccine|s|Vaccine
+Pneumovax 23|Pneumococcal polysaccharide vaccine|s|Vaccine`,
+"Respiratory":`Montek LC / LC Kid|Montelukast + levocetirizine|s|Allergy
+Ambrolite ST|Ambroxol combination, partner unconfirmed|u|Cough
+Budecort respule 0.5 / 1 mg|Budesonide|s|Asthma, COPD
+Duolin respule|Levosalbutamol + ipratropium|s|Bronchodilator
+Foracort 200 / 0.5 respule|Formoterol + budesonide|s|Asthma, COPD
+Etofylline + Theophylline|Etofylline + theophylline|s|Bronchodilator
+Fenaease 180|Fexofenadine|p|Antihistamine
+Kufril-A drops|Not identified|u|`,
+"Gastro":`Pan 40 inj|Pantoprazole|s|Acid suppression
+Pan DSR|Pantoprazole + domperidone|s|Domperidone: QT caution
+RAB DSR|Rabeprazole + domperidone|s|Domperidone: QT caution
+Junior Lanzol 15|Lansoprazole 15 mg|s|
+Ondem inj / Emset 4|Ondansetron|s|Antiemetic. QT caution with antipsychotics
+Drotikind inj|Drotaverine|p|Antispasmodic
+Antispasmin DS|Antispasmodic, salt unconfirmed|u|
+Lactuwin syrup|Lactulose|p|Laxative
+Udirik 300|Ursodeoxycholic acid|p|Liver
+Bifilac HP / dry syrup|Probiotic mix|c|HP capsule listing checked`,
+"Pain & joints":`Tramadol inj|Tramadol|s|Opioid. Serotonin and seizure risk with fluoxetine
+Diclo inj|Diclofenac|s|NSAID
+Para 650 / paediatric drops|Paracetamol|s|Pain, fever
+Etox 90|Etoricoxib 90 mg|p|NSAID
+Mefdol|Mefenamic acid + paracetamol|c|Suspension listing checked
+Thiocolchicoside 8|Thiocolchicoside|s|Muscle relaxant
+Saaz|Sulfasalazine|s|Rheumatology
+Febuxostat 40|Febuxostat|s|Gout
+Prednisolone 5|Prednisolone|s|Steroid; can affect mood and sleep
+Deflazacort|Deflazacort|s|Steroid; can affect mood and sleep
+Mictadol LS|Not identified|u|`,
+"Women & urology":`Doxylamine + Pyridoxine|Doxylamine + pyridoxine|s|Nausea in pregnancy
+Tranexa + Mefenamic|Tranexamic acid + mefenamic acid|s|Heavy menstrual bleeding
+Mefenamic + Dicyclomine|Mefenamic acid + dicyclomine|s|Period pain
+Flavate|Flavoxate|p|Bladder spasm`,
+"Eye":`Nepaflam|Nepafenac|p|
+Brinza|Brinzolamide|p|Glaucoma
+BrimoPress LS|Brimonidine, LS part unconfirmed|u|Glaucoma
+Travopta|Travoprost|p|Glaucoma
+Betoact|Possibly betaxolol|u|
+Moxus-P|Moxifloxacin + prednisolone|p|
+Moxisign|Moxifloxacin|p|
+Tobacin|Tobramycin|p|
+Occupol drops / ointment|Chloramphenicol + polymyxin B|p|Some variants add dexamethasone
+Olorus|Olopatadine|p|Allergy
+Lotel gel|Loteprednol|p|
+Lubrex DS|Lubricant eye drop|p|Dry eye`,
+"Skin & dental":`Funcid B cream|Antifungal + steroid|u|
+Medsil cream|Not identified|u|
+Ionsil gel|Silver wound gel|p|
+Mucomen gel|Not identified|u|
+Sensodent KF gel|Potassium nitrate + fluoride|p|Sensitive teeth
+Orahisterine mouthwash|Antiseptic, salt unconfirmed|u|`,
+"Nutrition & fluids":`Dextrose 25% 100 ml|Glucose|s|Give thiamine before or with glucose if at risk
+NS 100 ml|Sodium chloride 0.9%|s|
+Neurokind Gold inj|Methylcobalamin + B vitamins|p|Do not assume it contains thiamine
+Meconeuron OD|Methylcobalamin combination|p|
+Nurostar Gold RF|Neurotrophic combination|u|
+Nugica|Alpha-lipoic acid, methylcobalamin, pyridoxine, folic acid, inositol, chromium, selenium, zinc|c|
+Methycal|Calcium combination|p|
+Calcinol syrup|Calcium supplement|p|
+Cholecalciferol|Vitamin D3|s|
+Zim capsule|Multivitamin|s|
+Neogardine Mikros|Probably a nutritional tonic|u|
+Neutrosec syrup|Not identified|u|
+ISV syrup|Not identified|u|`};
+// brand=strength=form (form defaults to Tablet)
+const M={};`Tab Haloperidol==
+Tab Rispond 4=4 mg
+Tab Queser 25=25 mg
+Tab Floatin 20=20 mg
+Tab Petril MD 0.25=0.25 mg=Mouth-dissolving tablet
+Tab Topamed 50=50 mg
+Tab Bacfen 5 / 10=5 mg, 10 mg
+Clonidine tablet=100 micrograms
+HYZ-25=25 mg
+Tab Levemex 250 / 500=250 mg, 500 mg
+Tab GABA NT 100/10=100 + 10 mg
+Humalog=Not listed=Insulin injection
+Humalog Mix 25=25:75 mix=Insulin injection
+Humalog Mix 50=50:50 mix=Insulin injection
+Apidra=Not listed=Insulin injection
+Tresiba=Not listed=Insulin injection
+Ryzodeg=70:30 mix=Insulin injection
+Novomix 30=30:70 mix=Insulin injection
+Rybelsus 3 / 7 mg=3 mg, 7 mg
+Vildagliptin + Metformin=50 + 500 mg
+Linares M=2.5 + 500 mg (verify)
+Sitablis-M 50/1000=50 + 1000 mg
+SVJAJ 50=50 mg
+Gliclazide MR 60=60 mg
+GP2 + Met 500=2 + 500 mg
+Telmisartan 20 / Telma 40=20 mg, 40 mg
+Telma + HCTZ 40/12.5=40 + 12.5 mg
+Cresar CT 40=40 mg + not listed
+Coversyl AM 4/5=4 + 5 mg
+Natrilam 1.5/5, 1.5/10=1.5 + 5 mg, 1.5 + 10 mg
+Sacubsart 100=100 mg
+Bisoheart 2.5 / 5=2.5 mg, 5 mg
+Labetamac 100=100 mg
+CTD 6.25=6.25 mg
+BPZide 12.5=12.5 mg
+Frusemide 40=40 mg
+Aldostix=20 + 50 mg (online listing)
+Taurus 10=10 mg
+Rosuvastatin 10 / 20=10 mg, 20 mg
+Fenofibrate 200=200 mg
+Acenomac 2=2 mg
+Heparin sodium inj=Not listed=Injection
+Enoxaparin 60 mg=60 mg=Injection
+Darbepoetin alfa=Not listed=Injection
+Ferric Carboxymaltose inj=Not listed=Injection
+Covatil inj 1.5 g=1.5 g=Injection
+Augpen LB 625=625
+Amoxy 200 + Pot Clav syrup=200 (per list)=Syrup
+Moxmentin dry syrup=Not listed=Dry syrup
+Syncefix capsule=Not listed=Capsule
+Cefixime suspension=Not listed=Suspension
+Synpod capsule=Not listed=Capsule
+Cefpodoxime 100/5 ml=100 mg/5 ml=Suspension
+Forcan 200=200 mg
+Gardasil 9=9-valent=Vaccine
+Pneumovax 23=23-valent=Vaccine
+Budecort respule 0.5 / 1 mg=0.5 mg, 1 mg=Respule
+Duolin respule=3 mg (as listed)=Respule
+Foracort 200 / 0.5 respule=200, 0.5 mg=Inhaler / respule
+Fenaease 180=180 mg
+Kufril-A drops==Drops
+Pan 40 inj=40 mg=Injection
+Junior Lanzol 15=15 mg
+Ondem inj / Emset 4=4 mg (Emset)=Injection / tablet
+Drotikind inj==Injection
+Lactuwin syrup==Syrup
+Udirik 300=300 mg
+Bifilac HP / dry syrup==Capsule / dry syrup
+Tramadol inj==Injection
+Diclo inj==Injection
+Para 650 / paediatric drops=650 mg=Tablet / drops
+Etox 90=90 mg
+Thiocolchicoside 8=8 mg
+Febuxostat 40=40 mg
+Prednisolone 5=5 mg
+Nepaflam==Eye drops
+Brinza==Eye drops
+BrimoPress LS==Eye drops
+Travopta==Eye drops
+Betoact==Eye drops
+Moxus-P==Eye drops
+Moxisign==Eye drops
+Tobacin==Eye drops
+Occupol drops / ointment==Eye drops / ointment
+Olorus=5 ml bottle=Eye drops
+Lotel gel==Eye gel
+Lubrex DS==Eye drops
+Funcid B cream==Cream
+Medsil cream=15 g tube=Cream
+Ionsil gel=15 g tube=Gel
+Mucomen gel==Gel
+Sensodent KF gel==Dental gel
+Orahisterine mouthwash==Mouthwash
+Dextrose 25% 100 ml=25%, 100 ml=Infusion
+NS 100 ml=0.9%, 100 ml=Infusion
+Neurokind Gold inj==Injection
+Nugica==Capsule
+Nurostar Gold RF==Capsule
+Calcinol syrup==Syrup
+Zim capsule==Capsule
+Neogardine Mikros=100 ml bottle=Liquid
+Neutrosec syrup==Syrup
+ISV syrup==Syrup`.split("\n").forEach(l=>{const[k,s,f]=l.split("=");M[k]=[s,f]});
+const H=[265,230,200,355,0,140,185,30,15,320,210,45,90];
+const hue=d=>H[Object.keys(D).indexOf(d)];
+const str=x=>M[x.b]?.[0]||"Not listed",form=x=>M[x.b]?.[1]||"Tablet";
+const I={pill:'<rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="m9 9 6 6"/>',inj:'<path d="m18 2 4 4M17 7l3-3M19 9 9 19l-4-4L15 5M5 19l-3 3M9 11l2 2M12 8l2 2M14 4l6 6"/>',drop:'<path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.500 7-12 7-12z"/>',bottle:'<path d="M9 2h6v4l3 4v11H6V10l3-4zM6 14h12"/>',tube:'<path d="M6 3h12l-2 14H8zM9 17h6v4H9z"/>',air:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>'};
+const icon=f=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[/inject|infusion|vaccine/i.test(f)?"inj":/drop/i.test(f)?"drop":/inhaler|respule/i.test(f)?"air":/gel|cream|ointment/i.test(f)?"tube":/syrup|suspension|liquid|mouthwash/i.test(f)?"bottle":"pill"]}</svg>`;
+const L={c:"Verified",s:"Standard",p:"Probable",u:"Unknown"};
+const items=Object.entries(D).flatMap(([d,t])=>t.split("\n").map(l=>{const[b,g,s,n]=l.split("|");return{d,b,g,s,n}}));
+const $=id=>document.getElementById(id),q=$("q"),seg=$("seg"),list=$("list");
+let dept="All";
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function hi(s,words){
+  if(!words.length)return esc(s);
+  const re=new RegExp("("+words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|")+")","gi");
+  return s.split(re).map((x,i)=>i%2?"<mark>"+esc(x)+"</mark>":esc(x)).join("");
+}
+function render(){
+  const words=q.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const found=items.filter(x=>(dept==="All"||x.d===dept)&&words.every(w=>(x.b+" "+x.g+" "+x.n+" "+x.d+" "+str(x)+" "+form(x)).toLowerCase().includes(w)));
+  $("count").textContent=found.length+(found.length===1?" result":" results")+(dept==="All"?"":" in "+dept);
+  list.innerHTML=Object.keys(D).map(d=>{
+    const rows=found.filter(x=>x.d===d);
+    return rows.length?`<section style="--h:hsl(${hue(d)} 78% 40%)"><h2><i></i>${esc(d)}</h2><div class="grid">${rows.map((x,i)=>`<button class="card enter" style="animation-delay:${Math.min(i,10)*30}ms;animation-fill-mode:backwards" data-i="${items.indexOf(x)}"><span class="top"><span class="ico">${icon(form(x))}</span><span class="badge ${x.s}">${L[x.s]}</span></span><b>${hi(x.b,words)}</b><small>${hi(x.g,words)}</small><span class="foot"><strong>${esc(str(x)==="Not listed"?"Strength not listed":str(x))}</strong><em>${esc(form(x))}</em></span></button>`).join("")}</div></section>`:"";
+  }).join("")||`<h2>No matches</h2><p>Try fewer letters or choose All.</p>`;
+}
+function move(){
+  const b=seg.querySelector('[aria-pressed="true"]');
+  $("ind").style.cssText=`width:${b.offsetWidth}px;height:${b.offsetHeight}px;transform:translateX(${b.offsetLeft}px)`;
+}
+["All",...Object.keys(D)].forEach(d=>{
+  const b=document.createElement("button");
+  b.textContent=d;b.setAttribute("aria-pressed",d===dept);
+  b.onclick=()=>{
+    dept=d;
+    seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    move();b.scrollIntoView({behavior:"smooth",inline:"center",block:"nearest"});
+    scrollTo({top:0});render();
+  };
+  seg.append(b);
+});
+const sheet=$("sheet");
+list.onclick=e=>{
+  const c=e.target.closest(".card");
+  if(!c)return;
+  const x=items[c.dataset.i];
+  sheet.style.setProperty("--h",`hsl(${hue(x.d)} 78% 40%)`);
+  sheet.innerHTML=`<span class="ico">${icon(form(x))}</span><form method="dialog"><button class="done">Done</button></form><h2>${esc(x.b)}</h2><dl>${[["Generic",x.g],["Strength",str(x)],["Form",form(x)],["Department",x.d],["Status",L[x.s]],["Note",x.n]].filter(r=>r[1]).map(r=>`<div><dt>${r[0]}</dt><dd>${esc(r[1])}</dd></div>`).join("")}</dl><a target="_blank" rel="noopener" href="https://www.1mg.com/search/all?name=${encodeURIComponent(x.b)}">Look up on 1mg (needs internet)</a>`;
+  sheet.showModal();
+};
+sheet.onclick=e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sheet.close()}};
+q.oninput=render;
+addEventListener("keydown",e=>{
+  if(e.key==="/"&&document.activeElement!==q){e.preventDefault();q.focus()}
+  if(e.key==="Escape"&&!sheet.open){q.value="";render()}
+});
+addEventListener("resize",move);
+render();move();
+</script>
+</body>
+</html>
