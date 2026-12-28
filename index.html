@@ -2906,6 +2906,280 @@ line-height:1.6;
 }
 
 
+.community-clinic-band{
+
+margin-top:64px;
+padding-top:36px;
+border-top:1px solid rgba(0,0,0,.09);
+
+}
+
+
+.community-clinic-band-heading{
+
+display:flex;
+align-items:end;
+justify-content:space-between;
+gap:20px;
+margin-bottom:18px;
+
+}
+
+
+.community-clinic-band-heading h3{
+
+margin-top:5px;
+font-size:clamp(22px,3vw,32px);
+letter-spacing:-.05em;
+
+}
+
+
+.community-clinic-band-heading h3 span{
+
+color:var(--muted2);
+
+}
+
+
+.community-clinic-scroll-hint{
+
+flex:none;
+padding-bottom:4px;
+color:var(--muted);
+font-size:10px;
+
+}
+
+
+@media(max-width:700px){
+
+.community-clinic-band-heading{
+
+display:block;
+
+}
+
+
+.community-clinic-scroll-hint{
+
+display:block;
+padding:7px 0 0;
+
+}
+
+}
+
+
+.community-clinic-city-card{
+
+position:relative;
+padding-top:30px;
+border-radius:16px 20px 20px 20px;
+background:linear-gradient(145deg,#fff,#f3f8fa);
+font:inherit;
+text-align:left;
+cursor:pointer;
+
+}
+
+
+.community-clinic-city-card::before{
+
+position:absolute;
+top:0;
+left:20px;
+padding:4px 9px 5px;
+border:1px solid rgba(0,0,0,.08);
+border-top:0;
+border-radius:0 0 8px 8px;
+background:rgba(0,113,227,.06);
+color:var(--blue);
+content:"CITY CLINIC FILE";
+font-size:8px;
+font-weight:700;
+letter-spacing:.08em;
+
+}
+
+
+.community-clinic-city-back{
+
+flex-basis:min(250px,100%);
+background:#f1f6f8;
+
+}
+
+
+.community-clinic-city-back .community-clinic-city-name{
+
+font-size:13px;
+font-weight:700;
+
+}
+
+
+.community-clinic-track{
+
+position:relative;
+display:flex;
+gap:14px;
+overflow-x:auto;
+padding:14px;
+border:1px solid rgba(0,0,0,.09);
+border-radius:18px;
+background:linear-gradient(120deg,#fff,#f8fbfc);
+box-shadow:0 12px 30px rgba(0,0,0,.035);
+scroll-snap-type:x mandatory;
+scrollbar-color:rgba(0,0,0,.22) transparent;
+scrollbar-width:thin;
+overscroll-behavior-inline:contain;
+
+}
+
+
+.community-clinic-track::-webkit-scrollbar{
+
+height:6px;
+
+}
+
+
+.community-clinic-track::-webkit-scrollbar-thumb{
+
+border-radius:99px;
+background:rgba(0,0,0,.22);
+
+}
+
+
+.community-clinic-card{
+
+display:grid;
+grid-template-columns:56px minmax(0,1fr) 20px;
+align-items:center;
+gap:15px;
+flex:0 0 min(560px,100%);
+min-height:145px;
+padding:20px;
+border:1px solid rgba(0,0,0,.07);
+border-radius:20px;
+background:#fff;
+color:var(--text);
+text-decoration:none;
+scroll-snap-align:start;
+box-shadow:0 8px 25px rgba(0,0,0,.035);
+transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+
+}
+
+
+.community-clinic-card[hidden]{
+
+display:none;
+
+}
+
+
+.community-clinic-card.community-clinic-city-back{
+
+flex:0 0 min(250px,100%);
+
+}
+
+
+.community-clinic-directory.is-enhanced .community-clinic-card[data-community-clinic-city]:not([hidden]),
+.community-clinic-directory.is-expanded .community-clinic-city-back:not([hidden]){
+
+animation:communityClinicCardOpen .32s ease-out;
+
+}
+
+
+@keyframes communityClinicCardOpen{
+
+from{opacity:0;transform:translateY(12px) scale(.985);}
+to{opacity:1;transform:translateY(0) scale(1);}
+
+}
+
+
+.community-clinic-card:hover{
+
+transform:translateY(-3px);
+border-color:rgba(0,113,227,.28);
+box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+
+.community-clinic-logo{
+
+display:grid;
+width:56px;
+height:56px;
+place-items:center;
+overflow:hidden;
+border-radius:14px;
+background:var(--paper);
+
+}
+
+
+.community-clinic-logo img{
+
+width:100%;
+height:100%;
+object-fit:contain;
+
+}
+
+
+.community-clinic-copy{
+
+display:grid;
+gap:4px;
+min-width:0;
+
+}
+
+
+.community-clinic-location{
+
+color:var(--blue);
+font-size:9px;
+font-weight:700;
+letter-spacing:.07em;
+text-transform:uppercase;
+
+}
+
+
+.community-clinic-copy strong{
+
+font-size:16px;
+letter-spacing:-.035em;
+
+}
+
+
+.community-clinic-copy span:last-child{
+
+color:var(--muted);
+font-size:10px;
+line-height:1.45;
+
+}
+
+
+.community-clinic-arrow{
+
+color:var(--blue);
+font-size:20px;
+
+}
+
+
 /* =========================================================
    INDIA
 ========================================================= */
@@ -5196,6 +5470,311 @@ Remote consultations where clinically appropriate.
 
 </div>
 
+
+<div class="community-clinic-band">
+
+<div class="community-clinic-band-heading">
+
+<div>
+
+<div class="section-label">
+Community clinics
+</div>
+
+<h3>
+Specialist care, <span>closer to home.</span>
+</h3>
+
+</div>
+
+<span class="community-clinic-scroll-hint" id="communityClinicScrollHint" aria-hidden="true">
+Tap a city card, then swipe its clinics →
+</span>
+
+</div>
+
+
+<div class="community-clinic-directory" data-community-clinic-directory>
+
+<div
+class="community-clinic-track"
+id="communityClinicTrack"
+aria-label="Community clinic locations and services"
+tabindex="0"
+>
+
+<button
+class="community-clinic-card community-clinic-city-card"
+type="button"
+aria-expanded="false"
+aria-controls="communityClinicTrack"
+aria-label="Open Phulbani community clinics"
+data-community-clinic-open="phulbani"
+>
+
+<span class="community-clinic-logo" aria-hidden="true">
+<img src="assets/thomson-clinic-logo-header.png" alt="">
+</span>
+
+<span class="community-clinic-copy">
+<span class="community-clinic-location">Phulbani · Kandhamal</span>
+<strong>Phulbani</strong>
+<span>4 clinics · Tap to explore specialist care</span>
+</span>
+
+<span class="community-clinic-arrow" aria-hidden="true">↗</span>
+
+</button>
+
+
+<button
+class="community-clinic-card community-clinic-city-card"
+type="button"
+aria-expanded="false"
+aria-controls="communityClinicTrack"
+aria-label="Open Puri community clinics"
+data-community-clinic-open="puri"
+>
+
+<span class="community-clinic-logo" aria-hidden="true">
+<img src="assets/thomson-clinic-logo-header.png" alt="">
+</span>
+
+<span class="community-clinic-copy">
+<span class="community-clinic-location">Puri · Odisha</span>
+<strong>Puri</strong>
+<span>4 clinics · Tap to explore specialist care</span>
+</span>
+
+<span class="community-clinic-arrow" aria-hidden="true">↗</span>
+
+</button>
+
+
+<button
+class="community-clinic-card community-clinic-city-back"
+type="button"
+hidden
+aria-expanded="false"
+aria-controls="communityClinicTrack"
+aria-label="Close Phulbani clinics and return to all cities"
+data-community-clinic-back="phulbani"
+>
+
+<span class="community-clinic-logo" aria-hidden="true">
+<img src="assets/thomson-clinic-logo-header.png" alt="">
+</span>
+
+<span class="community-clinic-copy">
+<span class="community-clinic-location">Phulbani · Kandhamal</span>
+<strong class="community-clinic-city-name">Phulbani Clinics</strong>
+<span>Back to all cities</span>
+</span>
+
+<span class="community-clinic-arrow" aria-hidden="true">←</span>
+
+</button>
+
+
+<button
+class="community-clinic-card community-clinic-city-back"
+type="button"
+hidden
+aria-expanded="false"
+aria-controls="communityClinicTrack"
+aria-label="Close Puri clinics and return to all cities"
+data-community-clinic-back="puri"
+>
+
+<span class="community-clinic-logo" aria-hidden="true">
+<img src="assets/thomson-clinic-logo-header.png" alt="">
+</span>
+
+<span class="community-clinic-copy">
+<span class="community-clinic-location">Puri · Odisha</span>
+<strong class="community-clinic-city-name">Puri Clinics</strong>
+<span>Back to all cities</span>
+</span>
+
+<span class="community-clinic-arrow" aria-hidden="true">←</span>
+
+</button>
+
+
+<a
+class="community-clinic-card"
+data-community-clinic-city="phulbani"
+href="/community-clinics/phulbani/psychiatry.html"
+>
+
+<span class="community-clinic-logo" aria-hidden="true">
+<img src="assets/thomson-clinic-logo-header.png" alt="">
+</span>
+
+<span class="community-clinic-copy">
+<span class="community-clinic-location">Phulbani · Kandhamal</span>
+<strong>Neuropsychiatry e-Clinic</strong>
+<span>Brain, mental health and connected specialist care</span>
+</span>
+
+<span class="community-clinic-arrow" aria-hidden="true">↗</span>
+
+</a>
+
+
+<a
+class="community-clinic-card"
+data-community-clinic-city="phulbani"
+href="/community-clinics/phulbani/oncology.html"
+>
+
+<span class="community-clinic-logo" aria-hidden="true">
+<img src="assets/thomson-clinic-logo-header.png" alt="">
+</span>
+
+<span class="community-clinic-copy">
+<span class="community-clinic-location">Phulbani · Kandhamal</span>
+<strong>Cancer Care e-Clinic</strong>
+<span>Connect with radiation and surgical oncology specialists</span>
+</span>
+
+<span class="community-clinic-arrow" aria-hidden="true">↗</span>
+
+</a>
+
+
+<a
+class="community-clinic-card"
+data-community-clinic-city="puri"
+href="/community-clinics/puri/psychiatry.html"
+>
+
+<span class="community-clinic-logo" aria-hidden="true">
+<img src="assets/thomson-clinic-logo-header.png" alt="">
+</span>
+
+<span class="community-clinic-copy">
+<span class="community-clinic-location">Puri · Odisha</span>
+<strong>Puri Neuropsychiatry e-Clinic</strong>
+<span>Brain, mental health and connected specialist care</span>
+</span>
+
+<span class="community-clinic-arrow" aria-hidden="true">↗</span>
+
+</a>
+
+
+<a
+class="community-clinic-card"
+data-community-clinic-city="puri"
+href="/community-clinics/puri/oncology.html"
+>
+
+<span class="community-clinic-logo" aria-hidden="true">
+<img src="assets/thomson-clinic-logo-header.png" alt="">
+</span>
+
+<span class="community-clinic-copy">
+<span class="community-clinic-location">Puri · Odisha</span>
+<strong>Puri Cancer Care e-Clinic</strong>
+<span>Connect with radiation and surgical oncology specialists</span>
+</span>
+
+<span class="community-clinic-arrow" aria-hidden="true">↗</span>
+
+</a>
+
+
+<a
+class="community-clinic-card"
+data-community-clinic-city="puri"
+href="/community-clinics/puri/dermatology.html"
+>
+
+<span class="community-clinic-logo" aria-hidden="true">
+<img src="assets/thomson-clinic-logo-header.png" alt="">
+</span>
+
+<span class="community-clinic-copy">
+<span class="community-clinic-location">Puri · Odisha</span>
+<strong>Puri Dermatology e-Clinic</strong>
+<span>Skin, hair and nail specialist requests</span>
+</span>
+
+<span class="community-clinic-arrow" aria-hidden="true">↗</span>
+
+</a>
+
+
+<a
+class="community-clinic-card"
+data-community-clinic-city="puri"
+href="/community-clinics/puri/endocrinology.html"
+>
+
+<span class="community-clinic-logo" aria-hidden="true">
+<img src="assets/thomson-clinic-logo-header.png" alt="">
+</span>
+
+<span class="community-clinic-copy">
+<span class="community-clinic-location">Puri · Odisha</span>
+<strong>Puri Endocrinology e-Clinic</strong>
+<span>Diabetes, thyroid and hormone consultation requests</span>
+</span>
+
+<span class="community-clinic-arrow" aria-hidden="true">↗</span>
+
+</a>
+
+
+<a
+class="community-clinic-card"
+data-community-clinic-city="phulbani"
+href="/community-clinics/phulbani/dermatology.html"
+>
+
+<span class="community-clinic-logo" aria-hidden="true">
+<img src="assets/thomson-clinic-logo-header.png" alt="">
+</span>
+
+<span class="community-clinic-copy">
+<span class="community-clinic-location">Phulbani · Kandhamal</span>
+<strong>Phulbani Dermatology e-Clinic</strong>
+<span>Skin, hair and nail specialist requests</span>
+</span>
+
+<span class="community-clinic-arrow" aria-hidden="true">↗</span>
+
+</a>
+
+
+<a
+class="community-clinic-card"
+data-community-clinic-city="phulbani"
+href="/community-clinics/phulbani/endocrinology.html"
+>
+
+<span class="community-clinic-logo" aria-hidden="true">
+<img src="assets/thomson-clinic-logo-header.png" alt="">
+</span>
+
+<span class="community-clinic-copy">
+<span class="community-clinic-location">Phulbani · Kandhamal</span>
+<strong>Phulbani Endocrinology e-Clinic</strong>
+<span>Diabetes, thyroid and hormone consultation requests</span>
+</span>
+
+<span class="community-clinic-arrow" aria-hidden="true">↗</span>
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+
 </div>
 
 </section>
@@ -6361,7 +6940,84 @@ specialty:"Community Neuropsychiatry e-Clinic",
 practice:"Thomson Clinic · Phulbani and Kandhamal",
 locations:["Phulbani","Kandhamal","Odisha"],
 keywords:["community clinic","neuropsychiatry","psychiatry","neurology","mental health","brain","mind","outreach","e-clinic"],
-href:"/community-clinics/phulbani/",
+href:"/community-clinics/phulbani/psychiatry.html",
+image:"/assets/thomson-clinic-logo-header.png",
+alt:"Thomson Clinic logo"
+});
+
+doctorSearchProfiles.push({
+name:"Phulbani Cancer Care e-Clinic",
+specialty:"Community Oncology e-Clinic",
+practice:"Thomson Clinic · Phulbani and Kandhamal",
+locations:["Phulbani","Kandhamal","Odisha"],
+keywords:["community clinic","cancer care","oncology","radiation oncology","surgical oncology","cancer","Phulbani","Kandhamal","outreach","e-clinic"],
+href:"/community-clinics/phulbani/oncology.html",
+image:"/assets/thomson-clinic-logo-header.png",
+alt:"Thomson Clinic logo"
+});
+
+doctorSearchProfiles.push({
+name:"Puri Neuropsychiatry e-Clinic",
+specialty:"Community Neuropsychiatry e-Clinic",
+practice:"Thomson Clinic · Puri and nearby communities",
+locations:["Puri","Puri District","Odisha"],
+keywords:["community clinic","neuropsychiatry","psychiatry","neurology","mental health","brain","mind","Puri","Puri District","outreach","e-clinic"],
+href:"/community-clinics/puri/psychiatry.html",
+image:"/assets/thomson-clinic-logo-header.png",
+alt:"Thomson Clinic logo"
+});
+
+doctorSearchProfiles.push({
+name:"Puri Cancer Care e-Clinic",
+specialty:"Community Oncology e-Clinic",
+practice:"Thomson Clinic · Puri and nearby communities",
+locations:["Puri","Puri District","Odisha"],
+keywords:["community clinic","cancer care","oncology","radiation oncology","surgical oncology","cancer","Puri","Puri District","outreach","e-clinic"],
+href:"/community-clinics/puri/oncology.html",
+image:"/assets/thomson-clinic-logo-header.png",
+alt:"Thomson Clinic logo"
+});
+
+doctorSearchProfiles.push({
+name:"Puri Dermatology e-Clinic",
+specialty:"Community Dermatology e-Clinic",
+practice:"Thomson Clinic · Puri and nearby communities",
+locations:["Puri","Puri District","Odisha"],
+keywords:["community clinic","dermatology","dermatologist","skin","hair","nail","acne","rashes","skin conditions","Puri","Puri District","outreach","e-clinic"],
+href:"/community-clinics/puri/dermatology.html",
+image:"/assets/thomson-clinic-logo-header.png",
+alt:"Thomson Clinic logo"
+});
+
+doctorSearchProfiles.push({
+name:"Puri Endocrinology e-Clinic",
+specialty:"Community Endocrinology e-Clinic",
+practice:"Thomson Clinic · Puri and nearby communities",
+locations:["Puri","Puri District","Odisha"],
+keywords:["community clinic","endocrinology","endocrinologist","diabetes","blood sugar","thyroid","hormone","metabolic","Puri","Puri District","outreach","e-clinic"],
+href:"/community-clinics/puri/endocrinology.html",
+image:"/assets/thomson-clinic-logo-header.png",
+alt:"Thomson Clinic logo"
+});
+
+doctorSearchProfiles.push({
+name:"Phulbani Dermatology e-Clinic",
+specialty:"Community Dermatology e-Clinic",
+practice:"Thomson Clinic · Phulbani and Kandhamal",
+locations:["Phulbani","Kandhamal","Odisha"],
+keywords:["community clinic","dermatology","dermatologist","skin","hair","nail","acne","rashes","skin conditions","Phulbani","Kandhamal","outreach","e-clinic"],
+href:"/community-clinics/phulbani/dermatology.html",
+image:"/assets/thomson-clinic-logo-header.png",
+alt:"Thomson Clinic logo"
+});
+
+doctorSearchProfiles.push({
+name:"Phulbani Endocrinology e-Clinic",
+specialty:"Community Endocrinology e-Clinic",
+practice:"Thomson Clinic · Phulbani and Kandhamal",
+locations:["Phulbani","Kandhamal","Odisha"],
+keywords:["community clinic","endocrinology","endocrinologist","diabetes","blood sugar","thyroid","hormone","metabolic","Phulbani","Kandhamal","outreach","e-clinic"],
+href:"/community-clinics/phulbani/endocrinology.html",
 image:"/assets/thomson-clinic-logo-header.png",
 alt:"Thomson Clinic logo"
 });
@@ -7123,6 +7779,68 @@ when you choose to continue to WhatsApp.
 
 <script src="assets/join-team.js" data-whatsapp-number="919438450966"></script>
 <script src="assets/community-clinic.js" data-whatsapp-number="919438450966"></script>
+
+<script>
+(() => {
+  const directory = document.querySelector("[data-community-clinic-directory]");
+  const track = directory?.querySelector("#communityClinicTrack");
+  const cityCards = Array.from(track?.querySelectorAll("[data-community-clinic-open]") || []);
+  const backCards = Array.from(track?.querySelectorAll("[data-community-clinic-back]") || []);
+  const clinicCards = Array.from(track?.querySelectorAll("[data-community-clinic-city]") || []);
+  const scrollHint = document.querySelector("#communityClinicScrollHint");
+
+  if (!directory || !track || !cityCards.length || !backCards.length || !clinicCards.length) return;
+
+  const showCities = (focusCity) => {
+    directory.classList.remove("is-expanded");
+    cityCards.forEach((cityCard) => {
+      cityCard.hidden = false;
+      cityCard.setAttribute("aria-expanded", "false");
+    });
+    backCards.forEach((backCard) => {
+      backCard.hidden = true;
+      backCard.setAttribute("aria-expanded", "false");
+    });
+    clinicCards.forEach((clinicCard) => {
+      clinicCard.hidden = true;
+    });
+    if (scrollHint) scrollHint.textContent = "Tap a city card, then swipe its clinics →";
+    track.scrollLeft = 0;
+
+    if (focusCity) {
+      cityCards.find((cityCard) => cityCard.dataset.communityClinicOpen === focusCity)?.focus();
+    }
+  };
+
+  const openCity = (city) => {
+    directory.classList.add("is-expanded");
+    cityCards.forEach((cityCard) => {
+      cityCard.hidden = true;
+    });
+    backCards.forEach((backCard) => {
+      const isOpen = backCard.dataset.communityClinicBack === city;
+      backCard.hidden = !isOpen;
+      backCard.setAttribute("aria-expanded", String(isOpen));
+    });
+    clinicCards.forEach((clinicCard) => {
+      clinicCard.hidden = clinicCard.dataset.communityClinicCity !== city;
+    });
+    if (scrollHint) scrollHint.textContent = "Tap the city card to return; swipe to explore clinics →";
+    track.scrollLeft = 0;
+    backCards.find((backCard) => backCard.dataset.communityClinicBack === city)?.focus();
+  };
+
+  directory.classList.add("is-enhanced");
+  cityCards.forEach((cityCard) => {
+    cityCard.addEventListener("click", () => openCity(cityCard.dataset.communityClinicOpen));
+  });
+  backCards.forEach((backCard) => {
+    backCard.addEventListener("click", () => showCities(backCard.dataset.communityClinicBack));
+  });
+  showCities();
+})();
+</script>
+
 
 </body>
 

@@ -20,7 +20,70 @@
     practice: 'Thomson Clinic · Phulbani and Kandhamal',
     locations: ['Phulbani', 'Kandhamal', 'Odisha'],
     keywords: ['community clinic', 'neuropsychiatry', 'psychiatry', 'neurology', 'mental health', 'brain', 'mind', 'outreach', 'e-clinic'],
-    href: '/community-clinics/phulbani/',
+    href: '/community-clinics/phulbani/psychiatry.html',
+    image: '/assets/thomson-clinic-logo-header.png'
+  });
+  profiles.push({
+    name: 'Phulbani Cancer Care e-Clinic',
+    specialty: 'Community Oncology e-Clinic',
+    practice: 'Thomson Clinic · Phulbani and Kandhamal',
+    locations: ['Phulbani', 'Kandhamal', 'Odisha'],
+    keywords: ['community clinic', 'cancer care', 'oncology', 'radiation oncology', 'surgical oncology', 'cancer', 'Phulbani', 'Kandhamal', 'outreach', 'e-clinic'],
+    href: '/community-clinics/phulbani/oncology.html',
+    image: '/assets/thomson-clinic-logo-header.png'
+  });
+  profiles.push({
+    name: 'Puri Neuropsychiatry e-Clinic',
+    specialty: 'Community Neuropsychiatry e-Clinic',
+    practice: 'Thomson Clinic · Puri and nearby communities',
+    locations: ['Puri', 'Puri District', 'Odisha'],
+    keywords: ['community clinic', 'neuropsychiatry', 'psychiatry', 'neurology', 'mental health', 'brain', 'mind', 'Puri', 'Puri District', 'outreach', 'e-clinic'],
+    href: '/community-clinics/puri/psychiatry.html',
+    image: '/assets/thomson-clinic-logo-header.png'
+  });
+  profiles.push({
+    name: 'Puri Cancer Care e-Clinic',
+    specialty: 'Community Oncology e-Clinic',
+    practice: 'Thomson Clinic · Puri and nearby communities',
+    locations: ['Puri', 'Puri District', 'Odisha'],
+    keywords: ['community clinic', 'cancer care', 'oncology', 'radiation oncology', 'surgical oncology', 'cancer', 'Puri', 'Puri District', 'outreach', 'e-clinic'],
+    href: '/community-clinics/puri/oncology.html',
+    image: '/assets/thomson-clinic-logo-header.png'
+  });
+  profiles.push({
+    name: 'Puri Dermatology e-Clinic',
+    specialty: 'Community Dermatology e-Clinic',
+    practice: 'Thomson Clinic · Puri and nearby communities',
+    locations: ['Puri', 'Puri District', 'Odisha'],
+    keywords: ['community clinic', 'dermatology', 'dermatologist', 'skin', 'hair', 'nail', 'acne', 'rashes', 'skin conditions', 'Puri', 'Puri District', 'outreach', 'e-clinic'],
+    href: '/community-clinics/puri/dermatology.html',
+    image: '/assets/thomson-clinic-logo-header.png'
+  });
+  profiles.push({
+    name: 'Puri Endocrinology e-Clinic',
+    specialty: 'Community Endocrinology e-Clinic',
+    practice: 'Thomson Clinic · Puri and nearby communities',
+    locations: ['Puri', 'Puri District', 'Odisha'],
+    keywords: ['community clinic', 'endocrinology', 'endocrinologist', 'diabetes', 'blood sugar', 'thyroid', 'hormone', 'metabolic', 'Puri', 'Puri District', 'outreach', 'e-clinic'],
+    href: '/community-clinics/puri/endocrinology.html',
+    image: '/assets/thomson-clinic-logo-header.png'
+  });
+  profiles.push({
+    name: 'Phulbani Dermatology e-Clinic',
+    specialty: 'Community Dermatology e-Clinic',
+    practice: 'Thomson Clinic · Phulbani and Kandhamal',
+    locations: ['Phulbani', 'Kandhamal', 'Odisha'],
+    keywords: ['community clinic', 'dermatology', 'dermatologist', 'skin', 'hair', 'nail', 'acne', 'rashes', 'skin conditions', 'Phulbani', 'Kandhamal', 'outreach', 'e-clinic'],
+    href: '/community-clinics/phulbani/dermatology.html',
+    image: '/assets/thomson-clinic-logo-header.png'
+  });
+  profiles.push({
+    name: 'Phulbani Endocrinology e-Clinic',
+    specialty: 'Community Endocrinology e-Clinic',
+    practice: 'Thomson Clinic · Phulbani and Kandhamal',
+    locations: ['Phulbani', 'Kandhamal', 'Odisha'],
+    keywords: ['community clinic', 'endocrinology', 'endocrinologist', 'diabetes', 'blood sugar', 'thyroid', 'hormone', 'metabolic', 'Phulbani', 'Kandhamal', 'outreach', 'e-clinic'],
+    href: '/community-clinics/phulbani/endocrinology.html',
     image: '/assets/thomson-clinic-logo-header.png'
   });
 
