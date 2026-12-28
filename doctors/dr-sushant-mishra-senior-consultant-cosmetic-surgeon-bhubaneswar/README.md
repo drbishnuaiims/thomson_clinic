@@ -1,8 +1,8 @@
 Dr. Sushant Mishra
 Verified
-Consultant
+Senior Consultant
 COSMETIC SURGEON
-MBBS, MCh, MS, DM
+MBBS, MCh, MS
 EXPERIENCE
 15 yrs
 
@@ -10,7 +10,7 @@ About Dr. Sushant Mishra
 
 Dr. Sushant Mishra is a skilled Cosmetic Surgeon with +12 years of experience in the field.
 His professional associations include, memberships of the, Orissa Council of Medical Registration and the Indian Medical Association.
-Dr. Mishra completed his MBBS from University of Sambalpur, and in 2003 did MS from Utkal University and DM in 2008 from Smt. Nathiba Hargovandas Lakhmichand Municipal Med. College. He even pursued M.Ch from Smt. Nathiba Hargovandas Lakhmichand Municipal Med. College, Gujarat University.
+Dr. Mishra completed his MBBS from University of Sambalpur, did MS from Utkal University in 2003, and pursued M.Ch from Smt. Nathiba Hargovandas Lakhmichand Municipal Med. College, Gujarat University.
 His surgical expertise is in performing all types of cosmetic surgeries, liposuction, rhinoplasty, breast implants/lift and related surgeries. He also performs surgeries for accident & trauma care, facio maxillary injuries, male chest reduction, hair transplant and emergency surgeries.
 + Read More
 Education & Training
@@ -22,11 +22,9 @@ MCh, Smt. Nathiba Hargovandas Lakhmichand Municipal Med. College
 Verified
 MS, Utkal University(2003)
 
-DM, Smt. Nathiba Hargovandas Lakhmichand Municipal Med. College, Gujarat University. (2008)
-
-Consultant, Manipal Hospital Formerly AMRI Hospitals, Bhubaneswar(2023)
+Senior Consultant, Manipal Hospital Formerly AMRI Hospitals, Bhubaneswar(2023)
 Verified
-Consultant, Sunshine Hospitals
+Senior Consultant, Sunshine Hospitals
 Verified
 Associate Professor, Dewdrops Aesthetic Center
 
