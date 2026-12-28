@@ -14,9 +14,11 @@
   const doctors = [
     ["Dr. Antaryami Sahoo · Radiation Oncology", "dr-antaryami-sahoo-senior-consultant–radiation-oncology-capital-hospital-bhubaneswar"],
     ["Dr. Anushree Mishra · Clinical Psychology", "dr-anushree-mishra-clinical-psychologist-aiims-bhubaneswar"],
+    ["Dr. Ananta Kumar Agasti · Gastroenterology · Utkal Hospital", "dr-ananta-kumar-agasti-senior-consultant-gastroenterologist-utkal-hospital-bhubaneswar", ["Dr. Anat Agasti", "Anat Agasti"]],
     ["Dr. Asit Kumar Mohanty · Radiation Oncology", "dr-asit-kumar-mohanty-senior-consultant-hod-radiation-oncology-kims-bhubaneswar"],
     ["Dr. Aswini Kumar Panigrahi · Nephrology", "dr-aswini-kumar-panigrahi-senior-consultant-nephrologist-apollo-hospital-hyderabad"],
     ["Dr. Bishnu Prasad Sahoo · Neuropsychiatry", "dr-bishnu-prasad-sahoo-neuropsychiatrist-aiims-bhubaneswar"],
+    ["Dr. Priyabrata Das · Urology · Renal Transplant Surgery", "dr-priyabrata-das-urologist-renal-transplant-surgeon-kims-bhubaneswar"],
     ["Dr. Anil Kumar Bhoi · Dermatology · Lucknow", "dr-anil-kumar-bhoi-consultant-dermatology-ucsm-aiims-delhi-lucknow"],
     ["Dr. Jyoti R. Senapati · Orthopaedics", "dr-jyoti-senapati-consultant-orthopedic-surgeon-sports-medicine-arthroscopy-bhubaneswar-chennai"],
     ["Dr. Purbasha Mitra · Neuropsychiatry", "dr-purbasha-mitra-consultant-neuropsychiatrist-aiims-bhubaneswar-nimhans-berhampore-west-bengal"],
@@ -25,6 +27,7 @@
     ["Dr. Deepak Kumar Panigrahi · General Medicine", "dr-deepak-kumar-panigrahi-senior-consultant-general-medicine-burla"],
     ["Dr. Thitta Mohanty · Respiratory Medicine", "dr-thitta-mohanty-professor-respiratory-medicine-pgimer-capital-hospital-bhubaneswar"],
     ["Dr. Sunil Jaiswal · Surgical Oncology", "dr-sunil-jaiswal-senior-consultant-oncosurgery-kims-cancer-hospital-bhubaneswar"],
+    ["Dr. Sushant Mishra · Cosmetic Surgery · Bhubaneswar", "dr-sushant-mishra-senior-consultant-cosmetic-surgeon-bhubaneswar"],
   ];
   const header = document.createElement("header");
 
@@ -161,7 +164,9 @@
       return;
     }
 
-    const matches = doctors.filter(([label]) => label.toLocaleLowerCase().includes(query));
+    const matches = doctors.filter(([label, , aliases = []]) =>
+      [label, ...aliases].some((value) => value.toLocaleLowerCase().includes(query))
+    );
     for (const [label, slug] of matches.slice(0, 6)) {
       const result = document.createElement("a");
       result.className = "tc-site-search-result";
