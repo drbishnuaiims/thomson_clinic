@@ -8,6 +8,12 @@
     }
 
     var catalog = {
+        ananta: {
+            name: "Dr. Ananta Kumar Agasti",
+            role: "Senior Consultant – Gastroenterology & Hepatology",
+            folder: "dr-ananta-kumar-agasti-senior-consultant-gastroenterologist-utkal-hospital-bhubaneswar",
+            photo: "dr-anant-kumar-agasti-gastroenterologist.png"
+        },
         antaryami: {
             name: "Dr. Antaryami Sahoo",
             role: "Senior Consultant – Radiation Oncology",
@@ -68,11 +74,23 @@
             folder: "dr-purbasha-mitra-consultant-neuropsychiatrist-aiims-bhubaneswar-nimhans-berhampore-west-bengal",
             photo: "dr-purbasha-mitra.jpeg"
         },
+        priyabrata: {
+            name: "Dr. Priyabrata Das",
+            role: "Senior Consultant – Urology & Renal Transplant Surgery",
+            folder: "dr-priyabrata-das-urologist-renal-transplant-surgeon-kims-bhubaneswar",
+            photo: "dr-priyabrata-das-urologist.png"
+        },
         sunil: {
             name: "Dr. Sunil Jaiswal",
             role: "Senior Consultant Surgical Oncologist",
             folder: "dr-sunil-jaiswal-senior-consultant-oncosurgery-kims-cancer-hospital-bhubaneswar",
             photo: "dr-sunil-jaiswal.png"
+        },
+        sushant: {
+            name: "Dr. Sushant Mishra",
+            role: "Senior Consultant – Cosmetic & Plastic Surgery",
+            folder: "dr-sushant-mishra-senior-consultant-cosmetic-surgeon-bhubaneswar",
+            photo: "Dr-Sushant-Mishra.png"
         },
         thitta: {
             name: "Dr. Thitta Mohanty",
