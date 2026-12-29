@@ -4459,18 +4459,10 @@ function generateDoctorQR() {
     qrContainer.innerHTML = "";
 
 
-    /*
-       The current profile URL is used.
-
-       If the page is opened locally while developing,
-       the QR will encode the local URL.
-
-       Once uploaded to DoctorJet.in, it will automatically
-       encode the production doctor profile URL.
-    */
+    /* The compact root URL resolves back to this profile. */
 
     const profileURL =
-        window.location.href;
+        window.location.origin + "/?p=15";
 
 
     new QRCode(
@@ -5903,7 +5895,7 @@ document
     async function makeCard() {
         try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
         var photo = await loadPhoto();
-        var qr = await makeQR(window.location.href);
+        var qr = await makeQR(window.location.origin + "/?p=15");
 
         try {
             await save(draw(photo, qr, true));
