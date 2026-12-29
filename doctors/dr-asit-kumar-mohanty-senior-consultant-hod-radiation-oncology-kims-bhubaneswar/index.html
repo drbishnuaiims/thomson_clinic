@@ -4646,7 +4646,7 @@ function generateDoctorQR() {
     /* The compact root URL resolves back to this profile. */
 
     const profileURL =
-        window.location.origin + "/?p=5";
+        window.location.origin + "/?p=TC-705659";
 
 
     new QRCode(
@@ -5585,7 +5585,7 @@ document
     }
 
     const profileURL =
-        window.location.href;
+        window.location.origin + "/?p=TC-705659";
 
     const shareMessage =
         "View this DoctorJet profile: " + profileURL;
@@ -6079,7 +6079,7 @@ document
     async function makeCard() {
         try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch (e) {}
         var photo = await loadPhoto();
-        var qr = await makeQR(window.location.origin + "/?p=5");
+        var qr = await makeQR(window.location.origin + "/?p=TC-705659");
 
         try {
             await save(draw(photo, qr, true));
