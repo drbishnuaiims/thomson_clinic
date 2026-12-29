@@ -4000,9 +4000,7 @@ a {
                             class="form-control"
                             id="patientPhone"
                             type="tel"
-                            maxlength="10"
-                            pattern="[0-9]{10}"
-                            placeholder="10-digit mobile"
+                            placeholder="Phone number"
                             autocomplete="tel"
                             required
                         >
@@ -5128,13 +5126,9 @@ function submitAppointment(event) {
             .trim();
 
 
-    const patientPhone =
-        document
-            .getElementById(
-                "patientPhone"
-            )
-            .value
-            .trim();
+    const patientPhone = window.getPhoneNumberWithCountryCode(
+        document.getElementById("patientPhone")
+    );
 
 
     const mode =
@@ -5641,6 +5635,7 @@ window.addEventListener(
 })();
 
 </script>
+<script src="../../assets/phone-country-code.js"></script>
 
 
 </body>

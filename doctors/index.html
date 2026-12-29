@@ -610,10 +610,11 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(64,88,103,.45); 
     $('bookForm').addEventListener('submit', (e) => {
         e.preventDefault();
         const name = $('fName').value.trim();
-        const phone = $('fPhone').value.trim();
+        const phone = window.getPhoneNumberWithCountryCode($('fPhone'));
         const date = $('fDate').value;
         const error = $('formError');
-        if (!name || phone.replace(/\D/g, '').length < 10 || !date) {
+        const phoneDigits = phone.replace(/\D/g, '').length;
+        if (!name || phoneDigits < 7 || phoneDigits > 15 || !date) {
             error.textContent = 'Please enter your name, a valid mobile number and a preferred date.';
             error.hidden = false;
             return;

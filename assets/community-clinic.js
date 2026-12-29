@@ -27,7 +27,7 @@
           </label>
           <label class="community-clinic-field">
             Phone / WhatsApp *
-            <input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="10-digit mobile number" required>
+            <input name="phone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="Phone number" required>
           </label>
           <label class="community-clinic-field">
             Email address *
@@ -197,7 +197,7 @@
       "*THOMSON CLINIC — START COMMUNITY / RURAL CLINIC*",
       "",
       `*Applicant Name:* ${data.get("name")?.toString().trim()}`,
-      `*Phone / WhatsApp:* ${data.get("phone")?.toString().trim()}`,
+      `*Phone / WhatsApp:* ${window.getPhoneNumberWithCountryCode(form.elements.namedItem("phone"))}`,
       `*Email:* ${data.get("email")?.toString().trim()}`,
       `*Profession / Background:* ${profession}`,
       `*Proposed Location:* ${data.get("location")?.toString().trim()}`,

@@ -383,7 +383,7 @@
       "*PRACTICE LOCATIONS & AVAILABILITY*",
       locationMessage,
       "",
-      `*Phone / WhatsApp:* ${value("phone")}`,
+      `*Phone / WhatsApp:* ${window.getPhoneNumberWithCountryCode(form.elements.namedItem("phone"))}`,
       `*Email:* ${value("email")}`,
       "",
       `*Do you have a DoctorJet profile?* ${doctorjetAnswer === "yes" ? "Yes" : "No"}`,

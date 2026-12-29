@@ -935,6 +935,11 @@
                         el.focus();
                         return false;
                     }
+                } else if (el.type === 'tel' && !el.checkValidity()) {
+                    el.reportValidity();
+                    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    el.focus();
+                    return false;
                 } else if (!el.value || !String(el.value).trim()) {
                     el.scrollIntoView({ behavior: 'smooth', block: 'center' });
                     el.focus();
@@ -1013,7 +1018,8 @@
             lines.push('Age: ' + formatValue(readField('age')));
             lines.push('Date of Birth: ' + formatValue(readField('dateOfBirth')));
             lines.push('Gender: ' + formatValue(readField('gender')));
-            lines.push('Phone / WhatsApp: ' + formatValue(readField('phone')));
+            const phoneInput = formArea.querySelector('[name="phone"]');
+            lines.push('Phone / WhatsApp: ' + formatValue(window.getPhoneNumberWithCountryCode(phoneInput)));
             lines.push('Email: ' + formatValue(readField('email')));
             lines.push('City / Location: ' + formatValue(readField('city')));
             lines.push('Country of Residence: ' + formatValue(readField('countryOfResidence')));
@@ -1081,5 +1087,6 @@
         submitBtn.addEventListener('click', submitAssessment);
         updateStep();
     </script>
+    <script src="../../assets/phone-country-code.js"></script>
 </body>
 </html>

@@ -7792,7 +7792,7 @@ when you choose to continue to WhatsApp.
 
       const formData = new FormData(form);
       const name = (formData.get("patientName") || "").trim();
-      const phone = (formData.get("patientPhone") || "").trim();
+      const phone = window.getPhoneNumberWithCountryCode(document.getElementById("patientPhone"));
       const age = (formData.get("patientAge") || "").trim();
       const specialty = (formData.get("careType") || "").trim();
       const selectedProfessional = (formData.get("professional") || "").trim();
@@ -7894,6 +7894,7 @@ when you choose to continue to WhatsApp.
   showCities();
 })();
 </script>
+<script src="assets/phone-country-code.js"></script>
 
 
 </body>

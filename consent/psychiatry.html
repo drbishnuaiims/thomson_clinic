@@ -334,7 +334,7 @@ body{min-height:100vh;color:#1d1d1f}
           <input class="control" id="patientCurrentLocation" name="patientCurrentLocation" maxlength="200" placeholder="Full address / town, district, state">
           <div class="hint">For online consultations, provide the location where you will physically be during the session. This helps the clinician respond appropriately if an urgent situation arises.</div>
         </div>
-        <div class="field"><label class="field-label" for="contactNumber">Patient / representative mobile number <span class="req">*</span></label><input class="control" id="contactNumber" name="contactNumber" type="tel" autocomplete="tel" maxlength="20" required placeholder="Mobile number with country code"></div>
+        <div class="field"><label class="field-label" for="contactNumber">Patient / representative mobile number <span class="req">*</span></label><input class="control" id="contactNumber" name="contactNumber" type="tel" autocomplete="tel-national" required placeholder="Phone number"></div>
         <div class="field"><label class="field-label" for="emergencyContact">Emergency contact name and phone <span class="req" id="emergencyReq">*</span></label><input class="control" id="emergencyContact" name="emergencyContact" maxlength="160" placeholder="Name and contact number"></div>
         
         <div class="field hidden-field" id="initiatorField"><label class="field-label" for="initiatedBy">Who initiated this teleconsultation? <span class="req">*</span></label><select class="control" id="initiatedBy" name="initiatedBy" required><option value="Patient">Patient</option><option value="Caregiver / family member">Caregiver / family member</option></select><div class="hint">Select the person who initiated the teleconsultation. If the patient initiated it, the patient’s name entered above will be reflected in the consent PDF.</div></div>
@@ -695,7 +695,7 @@ function showError(msg){ errorBox.textContent=msg; errorBox.style.display="block
       drawSectionTitle("PATIENT & CONSULTATION DETAILS");
       const representative=document.getElementById("representative").value.trim();
       const relationship=document.getElementById("relationship").value||"Not applicable";
-      const contactNumber=document.getElementById("contactNumber").value.trim();
+      const contactNumber=window.getPhoneNumberWithCountryCode(document.getElementById("contactNumber"));
       drawDetailRow([
         {label:"Patient",value:patientName},
         {label:"Age",value:`${document.getElementById("age").value} years`},
@@ -903,5 +903,6 @@ function showError(msg){ errorBox.textContent=msg; errorBox.style.display="block
   bindPreview("patientPhoto","photoPreview");bindPreview("signaturePhoto","signaturePreview");bindPreview("aadhaarPhoto","aadhaarPreview");
 })();
 </script>
+<script src="../assets/phone-country-code.js"></script>
 </body>
 </html>

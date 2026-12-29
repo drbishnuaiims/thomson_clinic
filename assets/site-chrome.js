@@ -248,4 +248,8 @@
       collapseTimer = window.setTimeout(collapse, 3000);
     });
   });
+
+  const phoneCountryCodeScript = document.createElement("script");
+  phoneCountryCodeScript.src = assetUrl("assets/phone-country-code.js");
+  document.body.appendChild(phoneCountryCodeScript);
 })();

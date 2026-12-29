@@ -204,7 +204,7 @@ input,select,textarea{width:100%;margin-top:6px;padding:11px 12px;font:400 15px 
 <form id="appointment-form">
 <label>Patient name *<input name="Patient name" autocomplete="name" required></label>
 <label>Age<input name="Age" type="number" min="0" max="120"></label>
-<label>Phone / WhatsApp *<input name="Phone" type="tel" inputmode="tel" pattern="[0-9+ ]{10,15}" autocomplete="tel" required></label>
+<label>Phone / WhatsApp *<input name="Phone" type="tel" inputmode="tel" autocomplete="tel-national" required></label>
 <label>Village / block<input name="Village / block" placeholder="e.g. Puri, Pipili"></label>
 <label class="full">What would you like help with? *<select name="Consultation type" id="concern" required><option value="">Choose a consultation</option><option>Review a diagnosis or reports</option><option>Radiation oncology consultation</option><option>Surgical oncology consultation</option><option>Oncology follow-up</option><option>Other oncology question</option></select></label>
 <label>Preferred contact language<select name="Language"><option>Odia</option><option>Hindi</option><option>English</option><option>Kui (please confirm availability)</option></select></label>
@@ -238,6 +238,7 @@ $('#close').addEventListener('click',()=>dialog.close());
 dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()});
 form.addEventListener('submit',event=>{event.preventDefault();if(!form.reportValidity())return;
 const data=new FormData(form);
+data.set('Phone',window.getPhoneNumberWithCountryCode(form.elements.namedItem('Phone')));
 const message=['*Puri Cancer Care e-Clinic consultation request*','',...Array.from(data.entries()).filter(([,value])=>String(value).trim()).map(([key,value])=>`*${key}:* ${String(value).trim()}`),'','Please confirm specialist availability, consultation mode, timing and fees.'].join('\n');
 const url='https://wa.me/919438450966?text='+encodeURIComponent(message);
 window.open(url,'_blank','noopener');
@@ -245,5 +246,6 @@ const fallback=document.createElement('a');fallback.href=url;fallback.target='_b
 $('#form-status').replaceChildren('Press send in WhatsApp to finish. If it did not open: ',fallback);
 });
 </script>
+<script src="../../assets/phone-country-code.js"></script>
 </body>
 </html>

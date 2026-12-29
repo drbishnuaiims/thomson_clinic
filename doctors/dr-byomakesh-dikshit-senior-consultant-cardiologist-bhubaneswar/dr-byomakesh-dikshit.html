@@ -58,7 +58,7 @@ input,select,textarea{width:100%;margin-top:4px;padding:10px;border:1px solid #d
 </div></main>
 <dialog id="dlg"><form id="form"><h2>Book an appointment</h2>
  <label>Patient name<input name="n" required></label>
- <label>Mobile number<input name="p" type="tel" pattern="[0-9]{10}" maxlength="10" required></label>
+ <label>Mobile number<input name="p" type="tel" autocomplete="tel-national" placeholder="Phone number" required></label>
  <label>Consultation mode<select name="m" required><option value="">Select mode</option><option>In-person consultation</option><option>Online consultation</option></select></label>
  <label>Preferred date<input name="d" type="date" required></label>
  <label>Preferred time<select name="t" required><option value="">Select time</option><option>11:00 AM</option><option>11:15 AM</option><option>11:30 AM</option><option>11:45 AM</option><option>12:00 PM</option></select></label>
@@ -72,7 +72,9 @@ const now=new Date();
 form.d.min=new Date(now-now.getTimezoneOffset()*60000).toISOString().slice(0,10);
 $("share").onclick=()=>open("https://wa.me/?text="+encodeURIComponent("Dr. Byomakesh Dikshit, Consultant Cardiologist, Apollo Hospitals, Bhubaneswar"),"_blank");
 form.onsubmit=e=>{e.preventDefault();const f=Object.fromEntries(new FormData(form));
- location.href="https://wa.me/919438450966?text="+encodeURIComponent(`*THOMSON CLINIC*\n*APPOINTMENT BOOKING REQUEST*\n\nDoctor: Dr. Byomakesh Dikshit (Consultant Cardiologist)\nName: ${f.n}\nMobile: ${f.p}\nClinic: Apollo Hospitals, Gajapati Nagar, Bhubaneswar\nConsultation: ${f.m}\nPreferred Date: ${f.d}\nPreferred Time: ${f.t}\nReason: ${f.r||"No reason provided."}\n\nPlease confirm the appointment.`)};
+ location.href="https://wa.me/919438450966?text="+encodeURIComponent(`*THOMSON CLINIC*\n*APPOINTMENT BOOKING REQUEST*\n\nDoctor: Dr. Byomakesh Dikshit (Consultant Cardiologist)\nName: ${f.n}\nMobile: ${window.getPhoneNumberWithCountryCode(form.elements.namedItem("p"))}\nClinic: Apollo Hospitals, Gajapati Nagar, Bhubaneswar\nConsultation: ${f.m}\nPreferred Date: ${f.d}\nPreferred Time: ${f.t}\nReason: ${f.r||"No reason provided."}\n\nPlease confirm the appointment.`)};
+</script>
+<script src="../../assets/phone-country-code.js"></script>
 </script><!-- USUALLY RECOMMENDED BY
      Paste this whole block just before </body> in Dr. Byomakesh Dikshit's profile. -->
 <style>
