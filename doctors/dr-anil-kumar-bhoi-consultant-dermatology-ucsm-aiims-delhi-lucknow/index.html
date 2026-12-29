@@ -4533,7 +4533,7 @@ function generateDoctorQR() {
                 "#ffffff",
 
             correctLevel:
-                QRCode.CorrectLevel.M
+                QRCode.CorrectLevel.L
 
         }
     );
@@ -5761,7 +5761,7 @@ document
                 new QRCode(holder, {
                     text: url, width: 600, height: 600,
                     colorDark: "#111111", colorLight: "#ffffff",
-                    correctLevel: QRCode.CorrectLevel.M
+                    correctLevel: QRCode.CorrectLevel.L
                 });
             } catch (e) { holder.remove(); return resolve(null); }
             setTimeout(function () {
