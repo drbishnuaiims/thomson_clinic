@@ -668,9 +668,6 @@ a {
     background:
         rgba(255,255,255,.78);
 
-    border:
-        1px solid
-        rgba(0,0,0,.065);
 
     border-radius:
         14px;
@@ -2881,9 +2878,46 @@ a {
 }
 
 .profile-share-button:focus-visible,
-.profile-share-option:focus-visible{
+.profile-share-option:focus-visible,
+.profile-card-download:focus-visible{
     outline:3px solid rgba(29,155,240,.20);
     outline-offset:2px;
+}
+
+.profile-card-download{
+    appearance:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    margin-top:5px;
+    min-height:22px;
+    padding:3px 6px;
+    border:1px solid rgba(64,88,103,.16);
+    border-radius:7px;
+    background:#f5f8fa;
+    color:#405867;
+    font-family:inherit;
+    font-size:8px;
+    font-weight:600;
+    line-height:1.2;
+    white-space:nowrap;
+    cursor:pointer;
+}
+
+.profile-card-download:hover{
+    background:#edf3f6;
+}
+
+.profile-card-download svg{
+    width:11px;
+    height:11px;
+    display:block;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:1.8;
+    stroke-linecap:round;
+    stroke-linejoin:round;
 }
 
 .profile-share-icon{
@@ -3293,29 +3327,17 @@ a {
             >
             </div>
 
-            <div class="qr-instructions" data-qr-instructions>
-                <div
-                    class="qr-instructions-message"
-                    id="qrInstructionsMessage"
-                    aria-live="polite"
-                    aria-hidden="true"
-                >
-                    Doctor's profile QR code — scan or take a screenshot.
-                </div>
-
-                <button
-                    class="qr-instructions-toggle"
-                    type="button"
-                    data-qr-instructions-toggle
-                    aria-label="Show QR code instructions"
-                    aria-expanded="false"
-                    aria-controls="qrInstructionsMessage"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg>
-                </button>
-            </div>
+            <button
+                class="profile-card-download"
+                id="downloadVisitingCard"
+                type="button"
+            >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+                    <path d="M5 17v3h14v-3"></path>
+                </svg>
+                <span>Download card</span>
+            </button>
 
         </div>
 
@@ -5660,6 +5682,14 @@ document
     if (!hero) return;
 
     var taps = 0, timer = null, busy = false;
+    var downloadButton = document.getElementById("downloadVisitingCard");
+
+    function downloadCard() {
+        if (!busy) {
+            busy = true;
+            makeCard().finally(function () { busy = false; });
+        }
+    }
 
     hero.addEventListener("click", function () {
         taps++;
@@ -5668,9 +5698,18 @@ document
         if (taps >= 3) {
             taps = 0;
             clearTimeout(timer);
-            if (!busy) { busy = true; makeCard().finally(function () { busy = false; }); }
+            downloadCard();
         }
     });
+
+    if (downloadButton) {
+        downloadButton.addEventListener("click", function (event) {
+            event.stopPropagation();
+            clearTimeout(timer);
+            taps = 0;
+            downloadCard();
+        });
+    }
 
     /* ---------- helpers ---------- */
 
