@@ -478,6 +478,7 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(64,88,103,.45); 
     const WHATSAPP_NUMBER = '919438450966';
 
     const doctors = [
+        { name: 'Dr. Amit Chanduka', role: 'Senior Consultant Neurosurgeon & Spine Surgeon', org: "Dr. Amit Chanduka's Brain & Spine Clinic", specialty: 'Neurosurgery', cities: ['Bhubaneswar'], online: false, modes: ['In-person'], folder: 'dr-amit-chanduka-senior-consultant-neurosurgeon-spine-surgeon-bhubaneswar', photo: 'dr-amit-chanduka-senior-consultant-neurosurgeon-spine-surgeon-bhubaneswar/dr-amit-chanduka.png', whatsapp: '919348874156', bookingLocation: 'Plot No. 1428, Unit-17, Nayapalli, Bhubaneswar', searchTerms: ['neurosurgeon', 'neurosurgery', 'spine surgeon', 'brain surgery', 'spine surgery', 'minimally invasive spine', 'endoscopic discectomy', 'TLIF', 'MIS TLIF', 'Endo TLIF', 'ACDF', 'lateral mass fixation', 'brain tumor', 'brain tumour', 'endovascular neurointervention', 'stereotactic neurosurgery', 'functional neurosurgery', 'Sir GangaRam Hospital', 'SMS Hospital Jaipur', 'Seoul'] },
         { name: 'Dr. Antaryami Sahoo', role: 'Senior Consultant', org: 'Capital Hospital', specialty: 'Radiation Oncology', cities: ['Bhubaneswar', 'Puri'], online: false, folder: 'dr-antaryami-sahoo-senior-consultant–radiation-oncology-capital-hospital-bhubaneswar' },
         { name: 'Dr. Anushree Mishra', role: 'Consultant Psychologist & Therapist', org: 'AIIMS Bhubaneswar', specialty: 'Psychology', cities: ['Bhubaneswar'], online: true, folder: 'dr-anushree-mishra-clinical-psychologist-aiims-bhubaneswar' },
         { name: 'Dr. Anil Kumar Bhoi', role: 'Consultant Dermatologist', org: 'Thomson Clinic', specialty: 'Dermatology', cities: ['Lucknow'], online: false, modes: ['Confirm with clinic'], folder: 'dr-anil-kumar-bhoi-consultant-dermatology-ucsm-aiims-delhi-lucknow', photo: 'dr-anil-kumar-bhoi-consultant-dermatology-ucsm-aiims-delhi-lucknow/dr-anil-kumar-bhoi.png', searchTerms: ['skin', 'hair', 'nail', 'skin infections', 'bacterial skin infections', 'viral skin infections', 'fungal skin infections', 'urticaria', 'allergy', 'vitiligo', 'psoriasis', 'acne', 'male pattern hair loss', 'female pattern hair loss', 'patchy hair loss', 'pigmentation', 'medical anti-ageing', 'nail disease', 'sexually transmitted diseases', 'syphilis', 'urethral discharge', 'MD Dermatology Venereology and Leprosy', 'UCMS', 'GTB Hospital Delhi', 'AIIMS Delhi', 'Senior Residency', 'Nail Society of India', 'NSI', 'Onychocon', 'IJDVL'] },
@@ -621,7 +622,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid rgba(64,88,103,.45); 
         }
         const formattedDate = new Date(`${date}T00:00:00`).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
         const reason = $('fReason').value.trim() || 'No reason provided.';
-        const whatsappMessage = `🏥 *THOMSON CLINIC*
+        const clinicName = selected.whatsapp ? selected.org : 'THOMSON CLINIC';
+        const whatsappMessage = `🏥 *${clinicName.toUpperCase()}*
 *APPOINTMENT BOOKING REQUEST*
 
 ━━━━━━━━━━━━━━━━━━
@@ -656,7 +658,8 @@ ${reason}
 
 Please confirm the appointment.`.trim();
 
-        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`, '_blank', 'noopener');
+        const whatsappNumber = selected.whatsapp || WHATSAPP_NUMBER;
+        window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`, '_blank', 'noopener');
         closeSheet();
     });
 

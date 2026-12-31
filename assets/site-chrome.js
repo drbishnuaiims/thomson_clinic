@@ -12,6 +12,7 @@
   const assetUrl = (path) => new URL(path, siteRoot).href;
   const isProfile = Boolean(document.querySelector(".platform-bar"));
   const doctors = [
+    ["Dr. Amit Chanduka · Neurosurgery · Spine Surgery", "dr-amit-chanduka-senior-consultant-neurosurgeon-spine-surgeon-bhubaneswar"],
     ["Dr. Antaryami Sahoo · Radiation Oncology", "dr-antaryami-sahoo-senior-consultant–radiation-oncology-capital-hospital-bhubaneswar"],
     ["Dr. Anushree Mishra · Clinical Psychology", "dr-anushree-mishra-clinical-psychologist-aiims-bhubaneswar"],
     ["Dr. Ananta Kumar Agasti · Gastroenterology · Utkal Hospital", "dr-ananta-kumar-agasti-senior-consultant-gastroenterologist-utkal-hospital-bhubaneswar", ["Dr. Anat Agasti", "Anat Agasti"]],
