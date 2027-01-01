@@ -1,11 +1,170 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://thomsonclinic.com/</loc>
     <lastmod>2026-10-10</lastmod>
   </url>
   <url>
-    <loc>https://thomsonclinic.com/community-clinics/phulbani/psychiatry.html</loc>
+    <loc>https://thomsonclinic.com/blog/</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/library/</loc>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/library/jacobsons-progressive-muscle-relaxation-jpmr-guide.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/library/sleep-hygiene-for-better-sleep-guide.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-caregiver-worry.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-commuting.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-driving.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-exams.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-health-worries.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-medical-appointments.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-perfectionism.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-relationships.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-returning-symptoms.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-uncertainty.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-chronic-pain.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-family-support.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-loneliness.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-major-life-change.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-mens-mental-health.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-older-adult.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-parenting-and-support.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-study-and-support.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-symptoms-return.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-work-and-low-mood.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-adult-adhd-assessment.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-alcohol-and-wellbeing.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-anxiety-and-work.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-caregiver-wellbeing.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-chronic-illness-and-wellbeing.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-emotional-regulation.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-grief-and-support.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-panic-symptoms-and-support.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-perinatal-wellbeing.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-seeking-support-for-low-mood.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-sleep-and-wellbeing.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-social-anxiety.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-student-stress-and-support.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-supporting-a-loved-one.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-teen-mental-health.html</loc>
+    <lastmod>2026-10-10</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/community-clinics/phulbani/dermatology.html</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/community-clinics/phulbani/endocrinology.html</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
@@ -13,11 +172,7 @@
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://thomsonclinic.com/community-clinics/puri/psychiatry.html</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/community-clinics/puri/oncology.html</loc>
+    <loc>https://thomsonclinic.com/community-clinics/phulbani/psychiatry.html</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
@@ -29,24 +184,31 @@
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://thomsonclinic.com/community-clinics/phulbani/dermatology.html</loc>
+    <loc>https://thomsonclinic.com/community-clinics/puri/oncology.html</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://thomsonclinic.com/community-clinics/phulbani/endocrinology.html</loc>
+    <loc>https://thomsonclinic.com/community-clinics/puri/psychiatry.html</loc>
     <lastmod>2026-12-28</lastmod>
   </url>
   <url>
-    <loc>https://thomsonclinic.com/blog/</loc>
+    <loc>https://thomsonclinic.com/doctors/</loc>
     <lastmod>2026-10-10</lastmod>
   </url>
   <url>
-    <loc>https://thomsonclinic.com/doctors/dr-antaryami-sahoo-senior-consultant%E2%80%93radiation-oncology-capital-hospital-bhubaneswar/</loc>
-    <lastmod>2026-10-10</lastmod>
+    <loc>https://thomsonclinic.com/doctors/dr-amit-chanduka-senior-consultant-neurosurgeon-spine-surgeon-bhubaneswar/</loc>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://thomsonclinic.com/doctors/dr-ananta-kumar-agasti-senior-consultant-gastroenterologist-utkal-hospital-bhubaneswar/</loc>
     <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/doctors/dr-anil-kumar-bhoi-consultant-dermatology-ucsm-aiims-delhi-lucknow/</loc>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/doctors/dr-antaryami-sahoo-senior-consultant%E2%80%93radiation-oncology-capital-hospital-bhubaneswar/</loc>
+    <lastmod>2026-10-10</lastmod>
   </url>
   <url>
     <loc>https://thomsonclinic.com/doctors/dr-anushree-mishra-clinical-psychologist-aiims-bhubaneswar/</loc>
@@ -65,29 +227,6 @@
     <lastmod>2026-10-10</lastmod>
   </url>
   <url>
-    <loc>https://thomsonclinic.com/doctors/dr-amit-chanduka-senior-consultant-neurosurgeon-spine-surgeon-bhubaneswar/</loc>
-    <lastmod>2026-12-31</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/doctors/dr-anil-kumar-bhoi-consultant-dermatology-ucsm-aiims-delhi-lucknow/</loc>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/doctors/dr-jyoti-senapati-consultant-orthopedic-surgeon-sports-medicine-arthroscopy-bhubaneswar-chennai/</loc>
-    <lastmod>2026-11-21</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/doctors/dr-purbasha-mitra-consultant-neuropsychiatrist-aiims-bhubaneswar-nimhans-berhampore-west-bengal/</loc>
-    <lastmod>2026-10-19</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/doctors/dr-priyabrata-das-urologist-renal-transplant-surgeon-kims-bhubaneswar/</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/doctors/dr-sushant-mishra-senior-consultant-cosmetic-surgeon-bhubaneswar/</loc>
-    <lastmod>2026-12-28</lastmod>
-  </url>
-  <url>
     <loc>https://thomsonclinic.com/doctors/dr-byomakesh-dikshit-senior-consultant-cardiologist-bhubaneswar/</loc>
     <lastmod>2026-10-10</lastmod>
   </url>
@@ -96,159 +235,29 @@
     <lastmod>2026-10-10</lastmod>
   </url>
   <url>
+    <loc>https://thomsonclinic.com/doctors/dr-deepak-kumar-panigrahi-senior-consultant-general-medicine-burla/</loc>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/doctors/dr-jyoti-senapati-consultant-orthopedic-surgeon-sports-medicine-arthroscopy-bhubaneswar-chennai/</loc>
+    <lastmod>2026-11-21</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/doctors/dr-priyabrata-das-urologist-renal-transplant-surgeon-kims-bhubaneswar/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/doctors/dr-purbasha-mitra-consultant-neuropsychiatrist-aiims-bhubaneswar-nimhans-berhampore-west-bengal/</loc>
+    <lastmod>2026-10-19</lastmod>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/doctors/dr-sunil-jaiswal-senior-consultant-oncosurgery-kims-cancer-hospital-bhubaneswar/</loc>
+  </url>
+  <url>
+    <loc>https://thomsonclinic.com/doctors/dr-sushant-mishra-senior-consultant-cosmetic-surgeon-bhubaneswar/</loc>
+    <lastmod>2026-12-28</lastmod>
+  </url>
+  <url>
     <loc>https://thomsonclinic.com/doctors/dr-thitta-mohanty-professor-respiratory-medicine-pgimer-capital-hospital-bhubaneswar/</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/library/jacobsons-progressive-muscle-relaxation-jpmr-guide.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/library/sleep-hygiene-for-better-sleep-guide.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-anxiety-and-work.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-seeking-support-for-low-mood.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-sleep-and-wellbeing.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-supporting-a-loved-one.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-student-stress-and-support.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-panic-symptoms-and-support.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-perinatal-wellbeing.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-grief-and-support.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-chronic-illness-and-wellbeing.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-caregiver-wellbeing.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-social-anxiety.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-adult-adhd-assessment.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-alcohol-and-wellbeing.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-emotional-regulation.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/patient-story-teen-mental-health.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-work-and-low-mood.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-parenting-and-support.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-chronic-pain.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-older-adult.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-loneliness.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-major-life-change.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-mens-mental-health.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-study-and-support.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-symptoms-return.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/depression-story-family-support.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-health-worries.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-driving.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-exams.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-uncertainty.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-relationships.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-commuting.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-perfectionism.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-medical-appointments.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-caregiver-worry.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/blog/patient-stories/anxiety-story-returning-symptoms.html</loc>
-    <lastmod>2026-10-10</lastmod>
-  </url>
-  <url>
-    <loc>https://thomsonclinic.com/doctors/</loc>
     <lastmod>2026-10-10</lastmod>
   </url>
 </urlset>
