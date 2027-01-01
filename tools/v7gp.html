@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prescription pad, Dr Bishnu Prasad Sahoo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;--ui:#f5f5f7;--card:#fff;--ink:#1d1d1f;--line:#d2d2d7}
+@media(prefers-color-scheme:dark){:root{--ui:#000;--card:#1c1c1e;--ink:#f5f5f7;--line:#38383a}}
+body{background:var(--ui);color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar h1{font-size:17px}
+button{font:600 14px inherit;font-family:inherit;border:0;border-radius:99px;padding:9px 16px;background:#0071e3;color:#fff;cursor:pointer}
+button.q{background:var(--ui);color:var(--ink)}
+main{display:flex;gap:20px;padding:20px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+aside{width:290px;max-width:100%;background:var(--card);border-radius:18px;padding:6px 16px 14px}
+aside h2{font-size:13px;margin:14px 0 4px;opacity:.6}
+label{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+input[type=color]{width:34px;height:26px;border:0;background:none}
+input[type=checkbox]{width:20px;height:20px;accent-color:#34c759}
+.themes{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0}
+.themes button{width:32px;height:32px;padding:0}
+aside p{font-size:12px;opacity:.65;margin:10px 0;line-height:1.4}
+#sheet{width:210mm;height:297mm;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);color:var(--body);box-shadow:0 12px 40px #0003;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[contenteditable]:focus{outline:2px solid #0071e3;border-radius:3px}
+header{display:flex;justify-content:space-between;align-items:flex-start;padding:0 12mm 4mm;border-bottom:.5mm solid var(--rule)}
+.tab{width:42mm;height:3.5mm;background:var(--accent);margin-bottom:6mm;border-radius:0 0 2mm 2mm}
+h3{font-size:23pt;color:var(--name);letter-spacing:-.02em}
+.cred{font-size:9.5pt;line-height:1.5;color:var(--detail)}
+.brand{padding-top:9mm;text-align:right}
+.logo{display:block;width:44mm;height:auto;aspect-ratio:390/115;margin-left:auto}
+.brand div:last-child{font-size:7.5pt;color:var(--detail)}
+b,.lab{color:var(--label);font-weight:600}
+.pt{display:grid;grid-template-columns:2.4fr 1fr 1fr;gap:3mm 5mm;padding:4mm 12mm;font-size:9.5pt;border-bottom:.3mm solid var(--rule)}
+.f{display:flex;gap:2mm;align-items:flex-end}.f i{flex:1;border-bottom:.2mm dotted #999;min-height:4.5mm;font-style:normal}
+.body{flex:1;display:grid;grid-template-columns:52mm 1fr;min-height:0;font-size:10pt}
+.col{display:flex;flex-direction:column;padding:4mm 6mm}
+.col:first-child{padding-left:12mm;border-right:.3mm solid var(--rule)}
+.sec{flex:1}.col:last-child{padding-right:12mm}
+.rx{font:italic 26pt Georgia,serif;color:var(--accent)}
+.sign{align-self:flex-end;width:60mm;border-top:.3mm solid var(--body);text-align:center;font-size:8.5pt;padding-top:1.5mm}
+.plain .pt,.plain .body>.col>*:not(.sign){visibility:hidden}
+.plain .col{border:0}
+.note{padding:2.5mm 12mm;border-top:.3mm solid var(--rule);font-size:7.5pt;line-height:1.45;color:var(--detail)}
+.sos{margin:0 12mm 3mm;padding:2.5mm 4mm;border:.4mm solid var(--sos);border-radius:2.5mm;font-size:8.5pt;line-height:1.5}
+.sos strong{color:var(--sos)}
+footer{background:var(--foot);color:var(--foottext);padding:4mm 12mm;display:flex;justify-content:space-between;gap:4mm;font-size:8.5pt}
+@page{size:A4;margin:0}
+@media print{.bar,aside{display:none}body{background:none}main{display:block;padding:0}#sheet{zoom:1!important;box-shadow:none}}
+.side{display:flex;gap:4mm;align-items:flex-start;padding-top:7mm}.side .brand{padding-top:2mm}.side .logo{width:41mm}.qr{text-align:center;font-size:7pt;color:var(--detail)}.qr svg{display:block;width:22mm;height:22mm;margin:0 auto}
+.web{font-size:12pt;font-weight:600;color:var(--label);margin-bottom:1.5mm}label.qr{display:flex;width:22mm;height:22mm;padding:0;border:0;justify-content:center;align-items:center;cursor:pointer;font-size:7pt}#qrimg:not([hidden]){width:100%;height:100%;object-fit:contain;background:#fff}#qrhint:not([hidden]){border:.3mm dashed var(--rule);height:100%;display:flex;align-items:center;padding:1mm}@media print{#qrhint{display:none!important}}
+.mark{display:flex;align-items:flex-end;justify-content:flex-end}.mark .logo{margin:0}.com{font:19pt/1 "Times New Roman",Georgia,serif;color:var(--logo);margin:0 0 .9mm -.6mm}.plain .pt{border:0}.plain .body .sign{visibility:hidden}
+.wa{display:flex;justify-content:flex-end;align-items:center;gap:1.5mm;font-size:9.5pt;font-weight:600;margin:1mm 0;color:var(--detail)}.wa svg{width:4mm;height:4mm}
+.ids{display:flex;justify-content:space-between;padding:2.5mm 12mm;font-size:8.5pt;color:var(--detail);border-bottom:.2mm solid var(--rule)}
+.sos{margin-bottom:8mm}label:has(#c8),label:has(#c9){display:none}
+#sheet,.extra{position:relative}.extra{width:210mm;height:297mm;overflow:hidden;background:var(--paper);color:var(--body);margin-top:16px;box-shadow:0 12px 40px #0003;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wm{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:flex;align-items:flex-end;opacity:var(--wm,.07);pointer-events:none}.wm .logo{width:135mm;margin:0}.wm span{font:62pt/1 "Times New Roman",Georgia,serif;color:var(--logo);margin-bottom:3mm}
+.tools{display:flex;gap:6px}.tools button{padding:7px 11px}#extra{width:60px;font:inherit}
+@media print{#pages{zoom:1!important}.extra{margin:0;box-shadow:none;break-before:page}#sheet,.extra{height:296.8mm}}
+.mode{padding:2mm 12mm;border-bottom:.2mm solid var(--rule);font-size:8.5pt}.mode>div{display:flex;align-items:center;gap:5mm;min-height:6mm}.mode b{width:32mm}.mode label{display:flex;justify-content:flex-start;gap:1.5mm;padding:0;border:0;font-size:inherit}.mode input{width:3.5mm;height:3.5mm;accent-color:var(--accent)}.mode em{height:4mm;border-left:.2mm solid var(--rule)}.mode i{width:40mm;min-height:4.5mm;font-style:normal;border-bottom:.2mm dotted #999;margin-left:-3mm}
+.mark{cursor:pointer}.custom .com,.custom .wm span{display:none}.custom .mark .logo{width:auto;aspect-ratio:auto;max-width:55mm;max-height:22mm}.custom .wm .logo{width:auto;aspect-ratio:auto;max-width:135mm;max-height:120mm}
+.mark .logo{width:50mm;aspect-ratio:auto}.wm .logo{width:160mm;aspect-ratio:auto}
+img.logo[hidden]{display:none!important}#logohint:not([hidden]){display:flex;width:45mm;height:18mm;align-items:center;justify-content:center;font-size:7pt;border:.3mm dashed var(--rule)}@media print{#logohint{display:none!important}}
+@media screen{
+aside{padding:12px 16px 4px;box-shadow:0 4px 18px #0001}
+.quick>button{width:100%;min-height:44px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;padding:2px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row input[type=range]{flex:1;min-width:0;max-width:170px;height:32px;accent-color:#0071e3}
+.step{display:flex;align-items:center;gap:4px}.step button{width:38px;height:38px;padding:0;font-size:18px}
+#extra{width:48px;height:38px;text-align:center;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);-moz-appearance:textfield;appearance:textfield}
+#extra::-webkit-inner-spin-button{-webkit-appearance:none}
+summary{display:flex;justify-content:space-between;align-items:center;min-height:46px;font-size:14px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+details[open] summary::after{transform:translateY(2px) rotate(225deg)}
+details[open]{padding-bottom:10px}
+.tools{flex-wrap:wrap}
+.themes button{width:36px;height:36px}
+}
+@media screen and (min-width:900px){
+main{flex-wrap:nowrap}
+aside{flex:none;position:sticky;top:calc(var(--bar,60px) + 12px);max-height:calc(100vh - var(--bar,60px) - 24px);overflow-y:auto}
+}
+@media screen and (max-width:899px){
+main{flex-direction:column;align-items:center;gap:12px;padding:0 12px 20px}
+aside{width:calc(100% + 24px);max-width:none;position:sticky;top:var(--bar,60px);z-index:4;border-radius:0 0 18px 18px;max-height:calc(100vh - var(--bar,60px));max-height:calc(100dvh - var(--bar,60px));overflow-y:auto;overscroll-behavior:contain}
+details[open]{max-height:45vh;max-height:45dvh;overflow-y:auto;overscroll-behavior:contain}
+summary{position:sticky;top:0;z-index:1;background:var(--card)}
+.quick>button{min-height:40px}.row{min-height:44px}
+.tools button{min-width:44px;min-height:40px}
+aside label{min-height:44px}
+}
+@media screen and (max-height:500px){aside{position:static;max-height:none}details[open]{max-height:none}}
+.vit{display:flex;gap:4mm;padding:2mm 12mm;font-size:8.5pt;border-bottom:.2mm solid var(--rule)}.vit .f{flex:1}.vit .f:first-child{flex:2.6}.plain .vit{visibility:hidden}.novit .vit{display:none}
+.w{white-space:pre-wrap;overflow-wrap:anywhere;min-height:5mm;line-height:1.4;font-size:9.5pt}
+.meds{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt;margin-top:1mm}.meds th{color:var(--label);font-size:7.5pt;text-align:left;border-bottom:.3mm solid var(--rule);padding:1mm}.meds td{border-bottom:.2mm solid var(--rule);padding:1.5mm 1mm;vertical-align:top;overflow-wrap:anywhere}.meds td:first-child{text-transform:uppercase;font-weight:600}.meds.none{display:none}
+@media screen{td:empty::before,.w:empty::before{content:attr(data-ph);opacity:.35;text-transform:none;font-weight:400}.plain .w:empty::before{content:""}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}.chips button{font-size:12px;font-weight:500;padding:8px 11px;text-align:left}
+aside textarea{width:100%;height:90px;font:16px inherit;font-family:inherit;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.pair{display:flex;gap:6px;padding:8px 0}.pair button{flex:1}
+#full{background:#ffe9e7;color:#8a1c16;border-radius:10px;padding:8px 10px;opacity:1}}
+.sos.gpsos,.gp .sos{display:none}.gp .sos.gpsos{display:block}.gp .nogp{display:none}.sgimg{display:flex;justify-content:flex-end;gap:3mm}.sgimg img{max-width:38mm;max-height:16mm}.sgimg img[hidden]{display:none}
+@media screen{.sw{font-weight:600}.sw input{appearance:none;-webkit-appearance:none;width:51px;height:31px;border-radius:31px;background:#78788052;position:relative;cursor:pointer;transition:background .2s;flex:none}.sw input::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0004;transition:transform .2s}.sw input:checked{background:#34c759}.sw input:checked::after{transform:translateX(20px)}
+#gpbox[hidden],.psy[hidden]{display:none}.tpl{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tpl button,#gpA button{background:var(--ui);color:var(--ink);border-radius:12px;font-size:12px;text-align:left;padding:10px;min-height:44px}#find{width:100%;font-size:16px;font-family:inherit;padding:9px 12px;border:0;border-radius:10px;background:var(--ui);color:var(--ink);margin-top:4px}#cau:not(:empty){background:#fff4d6;color:#6b4e00;border-radius:10px;padding:8px 10px;opacity:1}}
+</style></head><body>
+<div class="bar"><h1>Prescription pad</h1><div><button class="q" id="reset">Reset</button> <button onclick="print()">Save as PDF</button></div></div>
+<main>
+<aside>
+<div class="quick">
+<label class="row sw">General practice mode<input type="checkbox" id="gpm" role="switch"></label>
+<button id="newrx">New IDs (next patient)</button>
+<div class="row"><span>Extra blank pages</span><span class="step"><button class="q" data-step="-1" aria-label="Remove a page">−</button><input type="number" id="extra" min="0" max="20" value="0" aria-label="Extra blank pages"><button class="q" data-step="1" aria-label="Add a page">+</button></span></div>
+<label class="row">Watermark opacity<input type="range" id="op" min="0" max="30" value="7"></label>
+</div>
+<div class="pair"><button id="addmed">Add medicine</button><button class="q" id="delmed">Remove last</button></div>
+<p id="full" role="alert" hidden>The page is full and some text is cut off. Shorten it before saving.</p>
+<details id="gpbox" hidden><summary>Treatment plans and advice</summary>
+<input id="find" type="search" placeholder="Search plans and advice" aria-label="Search plans and advice">
+<p>Adult starter plans for uncomplicated cases. Check diagnosis, contraindications, interactions and dose before signing.</p>
+<p id="cau" role="status"></p>
+<h2>Treatment plans</h2><div class="tpl" id="tpl"></div>
+<h2>Quick advice</h2><div class="tpl" id="gpA"></div>
+</details>
+<details><summary>Prescribing tools</summary>
+<h2>Review after</h2><div class="chips" id="rev"></div>
+<div class="psy"><h2>Advice (tap to add)</h2><div class="chips" id="chA"></div>
+<h2>Investigations (tap to add)</h2><div class="chips" id="chI"></div>
+<h2>Edit the advice list, one per line</h2><textarea id="snA"></textarea>
+<h2>Edit the investigation list</h2><textarea id="snI"></textarea>
+</div>
+<label>Allergy and vitals row<input type="checkbox" id="vitals" checked></label>
+</details>
+<details id="more"><summary>More options</summary>
+<h2>Name and designation</h2><div class="tools" id="tools"><button class="q" data-cmd="bold"><b>B</b></button><button class="q" data-cmd="italic"><i>I</i></button><button class="q" data-cmd="underline"><u>U</u></button><button class="q" data-size="-1">A−</button><button class="q" data-size="1">A+</button></div><p>Tap the name or designation, or select some words, then use these buttons.</p>
+<h2>Clinic logo</h2><div class="tools"><button class="q" id="logoup">Upload logo</button></div><p>Used in the header and the watermark. A PNG with a transparent or white background works best.</p>
+<h2>Themes</h2><div class="themes" id="themes"></div>
+<h2>Colors</h2><div id="colors"></div>
+<h2>Signature and stamp</h2><div class="pair"><button class="q" data-up="rxsig">Signature</button><button class="q" data-up="rxstamp">Stamp</button><button class="q" id="rmsg">Remove both</button></div><input type="file" accept="image/*" id="sgf" hidden>
+<h2>Backup</h2><div class="pair"><button class="q" id="exp">Save settings file</button><button class="q" id="imp">Load</button></div><input type="file" id="impf" accept=".json" hidden><p>Keeps your logo, QR, colours and lists. No patient details are saved.</p>
+<h2>Layout</h2><label>Section headings<input type="checkbox" id="guides"></label>
+<p>Tap any text on the page to edit it. In the print window, choose Save as PDF, paper A4, margins None, and turn on Background graphics.</p>
+</details>
+</aside>
+<div id="pages"><div id="sheet" class="plain"><div class="wm"><img class="logo" alt=""></div>
+<header><div><div class="tab"></div>
+<h3 contenteditable>Dr Bishnu Prasad Sahoo</h3>
+<div class="cred" contenteditable>MBBS, MD (Psychiatry), AIIMS Bhubaneswar<br>Consultant Psychiatrist, ESI Hospital, Bhubaneswar<br>Life Ordinary Member, Indian Psychiatric Society<br>Regd. No. OCMR-23307</div></div>
+<div class="side"><label class="qr" title="Upload QR image"><input type="file" accept="image/*" id="qrin" hidden><img id="qrimg" alt="Profile QR code" hidden><span id="qrhint">Tap to upload QR</span></label><div class="brand"><div class="mark" title="Tap to upload clinic logo"><input type="file" accept="image/*" id="logoin" hidden><img class="logo" alt="Clinic logo" hidden><span id="logohint">Tap to upload logo</span></div><div class="wa"><svg fill="#25D366" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span contenteditable>+91-9438-450-966</span></div><div contenteditable>Mental Health and Neuroscience eClinic</div></div></div></header><div class="ids"><span>Prescription ID <b id="rxid"></b></span><span>Patient ID <b id="pid" contenteditable></b></span><span>Consultation <b id="when" contenteditable></b></span></div><div class="mode"><div><b>This visit</b><label><input type="checkbox" data-g="now">Online</label><label><input type="checkbox" data-g="now">In-person</label><em></em><label><input type="checkbox" data-g="type">First consultation</label><label><input type="checkbox" data-g="type">Follow-up</label></div></div>
+<div class="pt" id="pt"></div>
+<div class="vit"><div class="f"><span class="lab">Drug allergy</span><i contenteditable id="val"></i></div><div class="f"><span class="lab">BP</span><i contenteditable id="vbp"></i></div><div class="f"><span class="lab">Pulse</span><i contenteditable id="vpu"></i></div><div class="f"><span class="lab">Height (cm)</span><i contenteditable id="vht"></i></div><div class="f"><span class="lab">BMI</span><i contenteditable id="vbmi"></i></div></div>
+<div class="body">
+<div class="col"><div class="sec"><b contenteditable>Chief complaints</b><div class="w" contenteditable></div></div><div class="sec"><b contenteditable>History / follow-up</b><div class="w" contenteditable></div></div><div class="sec"><b contenteditable>O/E</b><div class="w" contenteditable></div></div><div class="sec nogp"><b contenteditable>MSE</b><div class="w" contenteditable></div></div><div class="sec"><b contenteditable>Diagnosis</b><div class="w" contenteditable id="wD"></div></div></div>
+<div class="col"><div style="flex:5"><span class="rx">Rx</span><table class="meds none"><colgroup><col style="width:34%"><col style="width:13%"><col style="width:17%"><col style="width:13%"><col></colgroup><thead><tr><th>Medicine (generic)</th><th>Dose</th><th>Morn-Noon-Night</th><th>Duration</th><th>Instructions</th></tr></thead><tbody></tbody></table></div><div class="sec"><b contenteditable>Non-pharmacological advice</b><div class="w" contenteditable id="wA"></div></div><div class="sec"><b contenteditable>Investigations</b><div class="w" contenteditable id="wI"></div></div><div style="height:22mm"><b contenteditable>Review after</b><div class="w" contenteditable id="wR"></div></div><div class="sgimg"><img id="rxsig" alt="Signature" hidden><img id="rxstamp" alt="Stamp" hidden></div><div class="sign" contenteditable>Signature and date<br>Dr Bishnu Prasad Sahoo</div></div>
+</div>
+<div class="note" contenteditable><b>Declaration:</b> For online consultations, this prescription is based on information provided by the patient or attendant, without physical verification. Take medicines only as prescribed; do not stop, change or share them without medical advice. Valid in India only. Not valid for medico-legal use.</div>
+<div class="sos" contenteditable><strong>Psychiatric emergency:</strong> If there are thoughts of suicide or self-harm, violence, severe agitation or confusion, or a serious medicine reaction, do not wait for an online reply. Keep someone with the patient and go to the nearest hospital emergency department.<br><strong>Tele-MANAS (24×7, free): 14416 or 1800-891-4416. Emergency: 112. Ambulance: 108.</strong></div><div class="sos gpsos" contenteditable><strong>Emergency:</strong> For breathing difficulty, chest pain, altered consciousness, severe allergy, bleeding or rapidly worsening symptoms, do not wait for an online reply. Go to the nearest hospital emergency department.<br><strong>Emergency: 112. Ambulance: 108.</strong></div>
+
+</div>
+</div></main>
+<script>
+const $=s=>document.querySelector(s),S=$('#pages');
+['Name','Age / Sex','Date','Address','Weight','UHID'].forEach(n=>$('#pt').insertAdjacentHTML('beforeend',`<div class="f"><span class="lab" contenteditable>${n}</span><i contenteditable></i></div>`));
+const K=['accent','name','detail','logo','label','body','rule','sos','foot','foottext','paper'],
+N=['Accent bar and Rx','Doctor name','Credentials','Clinic logo','Labels and headings','Body text','Divider lines','Emergency box','Footer band','Footer text','Paper'],
+T=[['#1f2a78','#0b0f4d','#3a3f55','#0b0f4d','#1f2a78','#1d1d1f','#c5c9dc','#b3261e','#0b0f4d','#ffffff','#ffffff'],
+['#00797a','#06393b','#3d5152','#06393b','#00696a','#1d1d1f','#bfd8d8','#b3261e','#06494b','#ffffff','#ffffff'],
+['#515154','#1d1d1f','#424245','#1d1d1f','#1d1d1f','#1d1d1f','#d2d2d7','#8a1c16','#1d1d1f','#ffffff','#ffffff'],
+['#4f46e5','#1e1b4b','#45436a','#1e1b4b','#4f46e5','#1d1d1f','#d6d5f7','#b3261e','#312e81','#ffffff','#ffffff'],
+['#2f6b4f','#143326','#3f5449','#143326','#2f6b4f','#1d1d1f','#cadfd3','#b3261e','#1c4532','#ffffff','#ffffff'],
+['#8b3a78','#3b1534','#5a4155','#3b1534','#8b3a78','#1d1d1f','#e6cfe0','#b3261e','#4a1c42','#ffffff','#ffffff'],
+['#0369a1','#0c2d48','#3c5366','#0c2d48','#0369a1','#1d1d1f','#c7dded','#b3261e','#0c4a6e','#ffffff','#ffffff'],
+['#a8456b','#4a1628','#624550','#4a1628','#a8456b','#1d1d1f','#efd0da','#b3261e','#6b2139','#ffffff','#ffffff']];
+let c=[...T[0]];
+try{const v=JSON.parse(localStorage.getItem('rxc'));if(v)c=v}catch(e){}
+function tint(){let own=window.ownLogo;try{own=own||localStorage.getItem('rxlogo')}catch(e){}document.getElementById('pages').classList.add('custom');document.querySelectorAll('img.logo').forEach(i=>{if(own)i.src=own;i.hidden=!own});document.getElementById('logohint').hidden=!!own}
+function paint(){tint();K.forEach((k,i)=>{S.style.setProperty('--'+k,c[i]);$('#c'+i).value=c[i]});try{localStorage.setItem('rxc',JSON.stringify(c))}catch(e){}}
+N.forEach((n,i)=>{$('#colors').insertAdjacentHTML('beforeend',`<label>${n}<input type="color" id="c${i}"></label>`);$('#c'+i).oninput=e=>{c[i]=e.target.value;paint()}});
+T.forEach((t,i)=>{const b=document.createElement('button');b.style.background=t[0];b.title=b.ariaLabel=['Navy','Teal','Graphite','Indigo','Forest','Plum','Ocean','Rose'][i];b.onclick=()=>{c=[...t];paint()};$('#themes').append(b)});
+$('#guides').onchange=e=>$('#sheet').classList.toggle('plain',!e.target.checked);
+$('#reset').onclick=()=>{try{localStorage.removeItem('rxc')}catch(e){}location.reload()};
+const fit=()=>{const w=document.documentElement.clientWidth;document.documentElement.style.setProperty('--bar',$('.bar').offsetHeight+'px');S.style.zoom=Math.min(1,(w-(w>=900?350:24))/794)};
+addEventListener('resize',fit);fit();paint();
+function showQR(u){$('#qrimg').src=u;$('#qrimg').hidden=false;$('#qrhint').hidden=true}
+const keepImg=(k,u)=>{try{localStorage.setItem(k,u)}catch(e){alert('This browser could not save the image. You will need to upload it again next time.')}};
+$('#qrin').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),v=document.createElement('canvas');v.width=im.width*k;v.height=im.height*k;v.getContext('2d').drawImage(im,0,0,v.width,v.height);const u=v.toDataURL();showQR(u);keepImg('rxqr',u)};im.src=r.result};r.readAsDataURL(f);e.target.value=''};
+try{const u=localStorage.getItem('rxqr');if(u)showQR(u)}catch(e){}
+
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const heads=[$('header h3'),$('.cred')];let active=heads[0];
+heads.forEach((h,i)=>{const v=load('rxh'+i);if(v)h.innerHTML=v;h.onfocus=()=>active=h;h.addEventListener('input',()=>save('rxh'+i,h.innerHTML))});
+const keep=()=>heads.forEach((h,i)=>save('rxh'+i,h.innerHTML));
+$('#tools').onmousedown=e=>e.preventDefault();
+$('#tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;const sel=getSelection(),inside=!sel.isCollapsed&&active.contains(sel.anchorNode)&&active.contains(sel.focusNode);
+const px=el=>parseFloat(getComputedStyle(el).fontSize)*.75;
+if(b.dataset.size){const d=+b.dataset.size;if(inside){const r=sel.getRangeAt(0),n=r.startContainer.parentElement,w=document.createElement('span');w.style.fontSize=(px(n)+d)+'pt';const f=r.extractContents();f.querySelectorAll('[style]').forEach(x=>x.style.fontSize='');w.append(f);r.insertNode(w);sel.selectAllChildren(w)}else active.style.fontSize=(px(active)+d)+'pt';if(!inside)save('rxs'+heads.indexOf(active),active.style.fontSize)}
+else{if(!inside){active.focus();sel.selectAllChildren(active)}document.execCommand(b.dataset.cmd)}keep()};
+heads.forEach((h,i)=>{const z=load('rxs'+i);if(z)h.style.fontSize=z});
+const code=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>'23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[x%32]).join('');
+const ymd=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const stamp=()=>$('#when').textContent=new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true});
+function pages(){document.querySelectorAll('.extra').forEach(x=>x.remove());const n=Math.max(0,Math.min(20,parseInt($('#extra').value)||0));
+for(let i=0;i<n;i++){const d=document.createElement('div');d.className='extra';d.innerHTML='<div class="ids"><span>Prescription ID <b></b></span><span>Patient ID <b></b></span><span>Consultation <b></b></span><span></span></div>';const b=d.querySelectorAll('b');['#rxid','#pid','#when'].forEach((q,j)=>b[j].textContent=$(q).textContent);d.querySelector('span:last-child').textContent='Page '+(i+2)+' of '+(n+1);d.append($('#sheet .wm').cloneNode(true));S.append(d)}}
+function fresh(){document.querySelectorAll('.mode input').forEach(x=>x.checked=false);$('#rxid').textContent='TC-RX-'+ymd()+'-'+code(5);$('#pid').textContent='TC-P-'+code(6);stamp();pages()}
+$('#newrx').onclick=fresh;document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{$('#extra').value=Math.max(0,Math.min(20,(parseInt($('#extra').value)||0)+ +b.dataset.step));pages()});$('#extra').oninput=pages;$('#pid').oninput=pages;$('#when').oninput=pages;
+const opacity=()=>{S.style.setProperty('--wm',$('#op').value/100);save('rxop',$('#op').value)};
+if(load('rxop')!==null)$('#op').value=load('rxop');$('#op').oninput=opacity;opacity();
+addEventListener('beforeprint',()=>{stamp();pages()});
+$('#reset').addEventListener('click',()=>['rxh0','rxh1','rxs0','rxs1','rxop'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}}));
+fresh();
+$('.mode').onchange=e=>{if(e.target.checked)document.querySelectorAll('[data-g="'+e.target.dataset.g+'"]').forEach(x=>x.checked=x===e.target)};
+$('#logoup').onclick=()=>$('#logoin').click();
+$('.mark').onclick=e=>{if(e.target.id!=='logoin')$('#logoin').click()};
+$('#logoin').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),v=document.createElement('canvas');v.width=im.width*k;v.height=im.height*k;v.getContext('2d').drawImage(im,0,0,v.width,v.height);window.ownLogo=v.toDataURL();keepImg('rxlogo',window.ownLogo);tint();pages()};im.src=r.result};r.readAsDataURL(f);e.target.value=''};
+
+
+const show=()=>{$('#guides').checked=true;$('#sheet').classList.remove('plain')};
+const meds=$('.meds'),tb=meds.tBodies[0];
+$('#addmed').onclick=()=>{show();meds.classList.remove('none');const r=tb.insertRow();['Name','Dose',$('#gpm').checked?'1-0-0-0':'1-0-1','Days','After food'].forEach(p=>{const d=r.insertCell();d.contentEditable=true;d.dataset.ph=p});r.cells[0].focus()};
+$('#delmed').onclick=()=>{const r=tb.rows[tb.rows.length-1];if(!r||(r.textContent.trim()&&!confirm('Remove the last medicine?')))return;r.remove();meds.classList.toggle('none',!tb.rows.length)};
+const add=(id,t)=>{show();const w=$(id);w.textContent=(w.textContent.trim()?w.innerText.trim()+'\n':'')+t};
+const defs={A:'Keep a fixed sleep and wake time\nDaily physical activity\nAvoid alcohol and other substances\nKeep a mood and sleep diary\nFamily to supervise medicines',I:'CBC\nLFT\nKFT\nSerum electrolytes\nThyroid profile\nFasting glucose / HbA1c\nLipid profile\nECG\nSerum lithium (12 h after last dose)'};
+['A','I'].forEach(k=>{const t=$('#sn'+k),draw=()=>{$('#ch'+k).replaceChildren(...t.value.split('\n').filter(x=>x.trim()).map(x=>{const b=document.createElement('button');b.className='q';b.textContent=x;b.onclick=()=>add('#w'+k,x);return b}))};t.value=load('rxsn'+k)??defs[k];t.oninput=()=>{save('rxsn'+k,t.value);draw()};draw()});
+[['1 week',7],['2 weeks',14],['1 month',1,1],['3 months',3,1]].forEach(([n,v,m])=>{const b=document.createElement('button');b.className='q';b.textContent=n;b.onclick=()=>{show();const d=new Date();if(m){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+v);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(d.getDate()+v);$('#wR').textContent=n+' ('+d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+')'};$('#rev').append(b)});
+$('#vitals').onchange=e=>$('#sheet').classList.toggle('novit',!e.target.checked);
+const bmi=()=>{const w=parseFloat(document.querySelectorAll('#pt i')[4].textContent),h=parseFloat($('#vht').textContent)/100;$('#vbmi').textContent=w>0&&h>.5&&h<2.6?(w/h/h).toFixed(1):''};
+const full=()=>{$('#full').hidden=![$('#sheet'),...document.querySelectorAll('.col')].some(x=>x.scrollHeight>x.clientHeight+3)};
+$('#sheet').addEventListener('input',e=>{if(e.target.matches('#vht,#pt i'))bmi();document.querySelectorAll('.w').forEach(w=>{if(!w.innerText.trim())w.textContent=''})});
+new MutationObserver(()=>requestAnimationFrame(full)).observe($('#sheet'),{subtree:true,childList:true,characterData:true,attributes:true});
+const typed=()=>[...document.querySelectorAll('#pt i,.vit i,.w')];
+$('#newrx').onclick=()=>{if((tb.rows.length||typed().some(x=>x.textContent.trim()))&&!confirm('Clear this patient\'s details and start a new prescription? Save the PDF first if you need it.'))return;typed().forEach(x=>x.textContent='');tb.replaceChildren();meds.classList.add('none');fresh()};
+const keys=['rxsig','rxstamp','rxc','rxlogo','rxqr','rxh0','rxh1','rxs0','rxs1','rxop','rxsnA','rxsnI'];
+$('#exp').onclick=()=>{const o={};keys.forEach(k=>{const v=load(k);if(v!==null)o[k]=v});const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='prescription-pad-settings.json';a.click()};
+$('#imp').onclick=()=>$('#impf').click();
+$('#impf').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text());keys.forEach(k=>{if(typeof o[k]==='string')localStorage.setItem(k,o[k])});location.reload()}catch(x){alert('That settings file could not be loaded.')}};
+$('#reset').addEventListener('click',()=>['rxsnA','rxsnI'].forEach(k=>localStorage.removeItem(k)));
+
+const P='Tab Paracetamol 650 mg;1 tablet;',CZ='Tab Cetirizine 10 mg;1 tablet;0-0-0-1;';
+const T2=[
+['Acute viral URTI','Acute viral upper respiratory tract infection',[P+'SOS;3 days;After meal',CZ+'5 days;At bedtime'],'Adequate oral fluids and rest. Saline nasal care. Avoid smoke and irritants. No routine antibiotic for uncomplicated viral URTI. Review if worse, breathless or fever persists.'],
+['Acute cough / bronchitis','Acute cough / acute bronchitis, uncomplicated',[P+'SOS;3 days;After meal'],'Adequate fluids and rest. Honey may be used in adults if appropriate. Avoid smoking and irritants. Antibiotics not routinely needed. Review if worse, unwell or cough lasts beyond 3–4 weeks.'],
+['Acute diarrhoea','Acute diarrhoea / gastroenteritis without dehydration',['ORS sachet;Mix in the water volume printed on sachet;After each loose stool;3 days;Sip often'],'Replace fluid losses with low-osmolarity ORS. Continue light food. Hand hygiene. No routine antibiotic or antidiarrhoeal. Urgent review for dehydration, blood in stool, persistent vomiting or severe pain.'],
+['GERD / dyspepsia','Dyspepsia / gastro-oesophageal reflux symptoms',['Tab Pantoprazole 40 mg;1 tablet;1-0-0-0;4 weeks;Before breakfast'],'Avoid late meals and trigger foods. Reduce tobacco and alcohol. Do not lie down soon after meals. Review persistent or alarm symptoms; consider H. pylori testing.'],
+['Allergic rhinitis','Allergic rhinitis',[CZ+'2 weeks;At bedtime','Fluticasone nasal spray 50 mcg;1 spray each nostril;1-0-0-0;2 weeks;Intranasal'],'Avoid allergens and smoke. Saline nasal care. Use correct spray technique. Review if uncontrolled.'],
+['Tension headache','Tension-type headache, uncomplicated',[P+'SOS;3 days;After meal'],'Regular sleep, meals and hydration. Reduce triggers. Avoid frequent analgesic use. Review atypical, progressive or red-flag headache.'],
+['Nausea / vomiting','Acute nausea / vomiting, uncomplicated',['Tab Ondansetron 4 mg;1 tablet;SOS;3 days;For nausea or vomiting'],'Small frequent sips of ORS; resume light food. Review for dehydration, persistent vomiting, severe pain, altered sensorium or GI bleeding.'],
+['Constipation','Functional constipation, uncomplicated',['Polyethylene glycol (PEG) powder;17 g;1-0-0-0;5 days;Dissolve in water'],'More fluids, fibre and activity. Regular toilet routine. Review for bleeding, severe pain, vomiting, weight loss, anaemia or changed bowel habit.'],
+['Mechanical low back pain','Acute mechanical low back pain without red flags',['Tab Naproxen 250 mg;1 tablet;1-0-1-0;5 days;After meal','Tab Omeprazole 20 mg;1 tablet;1-0-0-0;5 days;Empty stomach'],'Stay active; avoid prolonged bed rest. Exercise or physiotherapy. Review if pain persists or red flags appear.'],
+['Primary dysmenorrhoea','Primary dysmenorrhoea, uncomplicated',['Tab Ibuprofen 400 mg;1 tablet;1-1-1-0;3 days;After meal'],'Start early in the period. Lowest effective dose, shortest time. Review severe, new or atypical pain.'],
+['Musculoskeletal pain','Acute uncomplicated musculoskeletal pain',[P+'1-1-1-0;3 days;After meal'],'Rest from aggravating activity, keep gently mobile, local heat or ice. Review persistent, traumatic or neurological symptoms.'],
+['Fever, symptomatic','Acute febrile illness, pending evaluation',[P+'SOS;3 days;After meal'],'Hydrate, rest and monitor temperature. Evaluate the cause. Urgent review for altered sensorium, breathlessness, low BP, persistent high fever or bleeding.'],
+['Urticaria / allergy','Acute urticaria / allergic symptoms, uncomplicated',[CZ+'5 days;At bedtime'],'Avoid the suspected trigger. Urgent care for lip or tongue swelling, wheeze, breathing difficulty or dizziness.'],
+['Viral fever with body ache','Probable viral febrile illness, pending evaluation',[P+'SOS;3 days;After meal'],'Fluids and rest. Avoid unnecessary antibiotics. Review if fever persists or with rash, bleeding, severe headache, neck stiffness or breathlessness.']];
+const A2=`Fever|Adequate fluids and rest, monitor temperature, return if fever persists or worsens.
+Cold / URTI|Warm fluids, rest, saline nasal care, avoid smoke, return if breathless.
+Cough|Stay hydrated, avoid smoke; review for breathlessness, chest pain or blood in sputum.
+Diarrhoea|ORS and fluids, light diet, hand hygiene; return for dehydration or blood in stool.
+Vomiting|Small frequent sips of ORS, light food as tolerated; return if persistent.
+Low back pain|Stay active, avoid heavy lifting, keep good posture, do advised exercises.
+Neck pain|Ergonomic posture, avoid prolonged neck bending, local heat, advised exercises.
+Headache / migraine|Regular sleep and meals, hydration, limit triggers, keep a headache diary.
+Gastritis / GERD|Small regular meals, avoid late meals and triggers, reduce caffeine, tobacco and alcohol.
+UTI symptoms|Stay hydrated, do not delay urination, complete treatment; return for fever or flank pain.
+Allergic rhinitis|Avoid allergens and smoke, saline nasal care, use medicines regularly in season.
+Hypertension|Take medicines regularly, monitor BP, less salt, stay active, avoid tobacco.
+Diabetes|Take medicines regularly, monitor glucose, balanced diet, activity, check feet daily.
+Anxiety / stress|Regular sleep and meals, less caffeine, slow breathing; return if symptoms persist.
+Muscle pain|Avoid aggravating activity, keep mobile, continue physiotherapy.`.split('\n').map(x=>x.split('|'));
+const ws=()=>[...document.querySelectorAll('.w')];
+const grab=()=>({t:tb.innerHTML,w:ws().map(x=>x.textContent.trim()?x.innerHTML:'')});
+const put=d=>{tb.innerHTML=d?d.t:'';ws().forEach((x,i)=>x.innerHTML=d?d.w[i]:'');meds.classList.toggle('none',!tb.rows.length)};
+let other=null,was=false;
+$('#gpm').onchange=e=>{const on=e.target.checked,now=grab();put(other);other=now;if(on){was=$('#guides').checked;show()}else{$('#guides').checked=was;$('#sheet').classList.toggle('plain',!was)}
+$('#sheet').classList.toggle('gp',on);$('#gpbox').hidden=!on;$('#gpbox').open=on;$('.psy').hidden=on;$('#cau').textContent='';meds.tHead.rows[0].cells[2].textContent=on?'Morn-Aft-Eve-Night':'Morn-Noon-Night';pages()};
+const btn=(box,label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;$(box).append(b)};
+T2.forEach(([n,dx,m,adv])=>btn('#tpl',n,()=>{if((tb.rows.length||$('#wD').textContent.trim()||$('#wA').textContent.trim())&&!confirm('Replace the current medicines, diagnosis and advice with “'+n+'”?'))return;show();tb.replaceChildren();m.forEach(x=>{const r=tb.insertRow();x.split(';').forEach(v=>{const c=r.insertCell();c.contentEditable=true;c.textContent=v})});meds.classList.remove('none');$('#wD').textContent=dx;$('#wA').textContent=adv;
+const all=m.join();$('#cau').textContent=[/Naproxen|Ibuprofen/.test(all)&&'NSAID: check lithium, kidneys, ulcer or bleeding, anticoagulants, heart risk and pregnancy.',/Ondansetron/.test(all)&&'Ondansetron: check QT risk, including antipsychotics and antidepressants.',/SOS/.test(all)&&'SOS medicine: add the minimum gap and maximum daily dose.'].filter(Boolean).join(' ')}));
+A2.forEach(([n,t])=>btn('#gpA',n,()=>{if(!$('#wA').innerText.includes(t))add('#wA',t)}));
+$('#find').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('.tpl button').forEach(b=>b.hidden=!b.textContent.toLowerCase().includes(q))};
+['3 days','No follow-up'].forEach(n=>btn('#rev',n,()=>{show();if(n==='3 days'){const d=new Date();d.setDate(d.getDate()+3);$('#wR').textContent=n+' ('+d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})+')'}else $('#wR').textContent=n}));
+document.querySelectorAll('#rev button').forEach(b=>b.classList.add('q'));
+$('#newrx').onclick=()=>{const has=tb.rows.length||typed().some(x=>x.textContent.trim())||(other&&(other.t||other.w.some(Boolean)));if(has&&!confirm('Clear this patient\'s details in both modes? Save the PDF first if you need it.'))return;typed().forEach(x=>x.textContent='');put(null);other=null;$('#cau').textContent='';fresh()};
+const sig=()=>['rxsig','rxstamp'].forEach(k=>{const v=load(k),i=$('#'+k);if(v)i.src=v;i.hidden=!v});sig();
+let slot;document.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{slot=b.dataset.up;$('#sgf').click()});
+$('#sgf').onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>1e6){alert('Please use an image under 1 MB.');return}const r=new FileReader();r.onload=()=>{keepImg(slot,r.result);sig()};r.readAsDataURL(f);e.target.value=''};
+const wipe=()=>['rxsig','rxstamp'].forEach(k=>localStorage.removeItem(k));
+$('#rmsg').onclick=()=>{wipe();sig()};$('#reset').addEventListener('click',wipe);
+</script></body></html>
