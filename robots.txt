@@ -1,5 +1,6 @@
 User-agent: *
 Disallow: /templates/
 Disallow: /tests/
+Disallow: /tools/
 
 Sitemap: https://thomsonclinic.com/sitemap.xml
