@@ -48,20 +48,30 @@ footer{background:var(--foot);color:var(--foottext);padding:4mm 12mm;display:fle
 .side{display:flex;gap:4mm;align-items:flex-start;padding-top:7mm}.side .brand{padding-top:2mm}.side .logo{width:41mm}.qr{text-align:center;font-size:7pt;color:var(--detail)}.qr svg{display:block;width:22mm;height:22mm;margin:0 auto}
 .web{font-size:12pt;font-weight:600;color:var(--label);margin-bottom:1.5mm}label.qr{display:flex;width:22mm;height:22mm;padding:0;border:0;justify-content:center;align-items:center;cursor:pointer;font-size:7pt}#qrimg:not([hidden]){width:100%;height:100%;object-fit:contain;background:#fff}#qrhint:not([hidden]){border:.3mm dashed var(--rule);height:100%;display:flex;align-items:center;padding:1mm}@media print{#qrhint{display:none!important}}
 .mark{display:flex;align-items:flex-end;justify-content:flex-end}.mark .logo{margin:0}.com{font:19pt/1 "Times New Roman",Georgia,serif;color:var(--logo);margin:0 0 .9mm -.6mm}.plain .pt{border:0}.plain .body .sign{visibility:hidden}
+.wa{display:flex;justify-content:flex-end;align-items:center;gap:1.5mm;font-size:9.5pt;font-weight:600;margin:1mm 0;color:var(--detail)}.wa svg{width:4mm;height:4mm}
+.ids{display:flex;justify-content:space-between;padding:2.5mm 12mm;font-size:8.5pt;color:var(--detail);border-bottom:.2mm solid var(--rule)}
+.sos{margin-bottom:8mm}label:has(#c8),label:has(#c9){display:none}
+#sheet,.extra{position:relative}.extra{width:210mm;height:297mm;overflow:hidden;background:var(--paper);color:var(--body);margin-top:16px;box-shadow:0 12px 40px #0003;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wm{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:flex;align-items:flex-end;opacity:var(--wm,.07);pointer-events:none}.wm .logo{width:135mm;margin:0}.wm span{font:62pt/1 "Times New Roman",Georgia,serif;color:var(--logo);margin-bottom:3mm}
+.tools{display:flex;gap:6px}.tools button{padding:7px 11px}#extra{width:60px;font:inherit}
+@media print{#pages{zoom:1!important}.extra{margin:0;box-shadow:none;break-before:page}#sheet,.extra{height:296.8mm}}
+.mode{padding:2mm 12mm;border-bottom:.2mm solid var(--rule);font-size:8.5pt}.mode>div{display:flex;align-items:center;gap:5mm;min-height:6mm}.mode b{width:32mm}.mode label{display:flex;justify-content:flex-start;gap:1.5mm;padding:0;border:0;font-size:inherit}.mode input{width:3.5mm;height:3.5mm;accent-color:var(--accent)}.mode em{height:4mm;border-left:.2mm solid var(--rule)}.mode i{width:40mm;min-height:4.5mm;font-style:normal;border-bottom:.2mm dotted #999;margin-left:-3mm}
 </style></head><body>
 <div class="bar"><h1>Prescription pad</h1><div><button class="q" id="reset">Reset</button> <button onclick="print()">Save as PDF</button></div></div>
 <main>
 <aside>
+<h2>Name and designation</h2><div class="tools" id="tools"><button class="q" data-cmd="bold"><b>B</b></button><button class="q" data-cmd="italic"><i>I</i></button><button class="q" data-cmd="underline"><u>U</u></button><button class="q" data-size="-1">A−</button><button class="q" data-size="1">A+</button></div><p>Tap the name or designation, or select some words, then use these buttons.</p>
+<h2>Pages and watermark</h2><label>Extra blank pages<input type="number" id="extra" min="0" max="20" value="0"></label><label>Watermark opacity<input type="range" id="op" min="0" max="30" value="7"></label><label>Next patient<button class="q" id="newrx">New IDs</button></label>
 <h2>Themes</h2><div class="themes" id="themes"></div>
 <h2>Colors</h2><div id="colors"></div>
 <h2>Layout</h2><label>Section headings<input type="checkbox" id="guides"></label>
 <p>Tap any text on the page to edit it. In the print window, choose Save as PDF, paper A4, margins None, and turn on Background graphics.</p>
 </aside>
-<div id="sheet" class="plain">
+<div id="pages"><div id="sheet" class="plain"><div class="wm"><div class="logo"></div><span>.com</span></div>
 <header><div><div class="tab"></div>
 <h3 contenteditable>Dr Bishnu Prasad Sahoo</h3>
 <div class="cred" contenteditable>MBBS, MD (Psychiatry), AIIMS Bhubaneswar<br>Consultant Psychiatrist, ESI Hospital, Bhubaneswar<br>Life Ordinary Member, Indian Psychiatric Society<br>Regd. No. OCMR-23307</div></div>
-<div class="side"><label class="qr" title="Upload QR image"><input type="file" accept="image/*" id="qrin" hidden><img id="qrimg" alt="Profile QR code" hidden><span id="qrhint">Tap to upload QR</span></label><div class="brand"><div class="mark"><div class="logo" role="img" aria-label="Thomson Clinic"></div><span class="com">.com</span></div><div contenteditable>Mental Health and Neuroscience eClinic</div></div></div></header>
+<div class="side"><label class="qr" title="Upload QR image"><input type="file" accept="image/*" id="qrin" hidden><img id="qrimg" alt="Profile QR code" hidden><span id="qrhint">Tap to upload QR</span></label><div class="brand"><div class="mark"><div class="logo" role="img" aria-label="Thomson Clinic"></div><span class="com">.com</span></div><div class="wa"><svg fill="#25D366" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span contenteditable>+91-9438-450-966</span></div><div contenteditable>Mental Health and Neuroscience eClinic</div></div></div></header><div class="ids"><span>Prescription ID <b id="rxid"></b></span><span>Patient ID <b id="pid" contenteditable></b></span><span>Consultation <b id="when" contenteditable></b></span></div><div class="mode"><div><b>This visit</b><label><input type="checkbox" data-g="now">Online</label><label><input type="checkbox" data-g="now">In-person</label><em></em><label><input type="checkbox" data-g="type">First consultation</label><label><input type="checkbox" data-g="type">Follow-up</label></div></div>
 <div class="pt" id="pt"></div>
 <div class="body">
 <div class="col"><div class="sec"><b contenteditable>Chief complaints</b></div><div class="sec"><b contenteditable>History / follow-up</b></div><div class="sec"><b contenteditable>O/E</b></div><div class="sec"><b contenteditable>MSE</b></div><div class="sec"><b contenteditable>Diagnosis</b></div></div>
@@ -69,11 +79,11 @@ footer{background:var(--foot);color:var(--foottext);padding:4mm 12mm;display:fle
 </div>
 <div class="note" contenteditable><b>Declaration:</b> For online consultations, this prescription is based on information provided by the patient or attendant, without physical verification. Take medicines only as prescribed; do not stop, change or share them without medical advice. Valid in India only. Not valid for medico-legal use.</div>
 <div class="sos" contenteditable><strong>Psychiatric emergency:</strong> If there are thoughts of suicide or self-harm, violence, severe agitation or confusion, or a serious medicine reaction, do not wait for an online reply. Keep someone with the patient and go to the nearest hospital emergency department.<br><strong>Tele-MANAS (24×7, free): 14416 or 1800-891-4416. Emergency: 112. Ambulance: 108.</strong></div>
-<footer><span contenteditable>Thomson Clinic</span><span contenteditable>WhatsApp: +91-9438-450-966</span><span contenteditable>Regd. No. OCMR-23307</span></footer>
+
 </div>
-</main>
+</div></main>
 <script>
-const $=s=>document.querySelector(s),S=$('#sheet');
+const $=s=>document.querySelector(s),S=$('#pages');
 ['Name','Age / Sex','Date','Address','Weight','UHID'].forEach(n=>$('#pt').insertAdjacentHTML('beforeend',`<div class="f"><span class="lab" contenteditable>${n}</span><i contenteditable></i></div>`));
 const K=['accent','name','detail','logo','label','body','rule','sos','foot','foottext','paper'],
 N=['Accent bar and Rx','Doctor name','Credentials','Clinic logo','Labels and headings','Body text','Divider lines','Emergency box','Footer band','Footer text','Paper'],
@@ -90,7 +100,7 @@ try{const v=JSON.parse(localStorage.getItem('rxc'));if(v)c=v}catch(e){}
 function paint(){K.forEach((k,i)=>{S.style.setProperty('--'+k,c[i]);$('#c'+i).value=c[i]});try{localStorage.setItem('rxc',JSON.stringify(c))}catch(e){}}
 N.forEach((n,i)=>{$('#colors').insertAdjacentHTML('beforeend',`<label>${n}<input type="color" id="c${i}"></label>`);$('#c'+i).oninput=e=>{c[i]=e.target.value;paint()}});
 T.forEach((t,i)=>{const b=document.createElement('button');b.style.background=t[0];b.title=b.ariaLabel=['Navy','Teal','Graphite','Indigo','Forest','Plum','Ocean','Rose'][i];b.onclick=()=>{c=[...t];paint()};$('#themes').append(b)});
-$('#guides').onchange=e=>S.classList.toggle('plain',!e.target.checked);
+$('#guides').onchange=e=>$('#sheet').classList.toggle('plain',!e.target.checked);
 $('#reset').onclick=()=>{try{localStorage.removeItem('rxc')}catch(e){}location.reload()};
 const fit=()=>S.style.zoom=Math.min(1,(innerWidth-24)/794);
 addEventListener('resize',fit);fit();paint();
@@ -98,4 +108,27 @@ function showQR(u){$('#qrimg').src=u;$('#qrimg').hidden=false;$('#qrhint').hidde
 $('#qrin').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{showQR(r.result);try{localStorage.setItem('rxqr',r.result)}catch(x){}};r.readAsDataURL(f)};
 try{const u=localStorage.getItem('rxqr');if(u)showQR(u)}catch(e){}
 $('#reset').addEventListener('click',()=>{try{localStorage.removeItem('rxqr')}catch(e){}});
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const heads=[$('header h3'),$('.cred')];let active=heads[0];
+heads.forEach((h,i)=>{const v=load('rxh'+i);if(v)h.innerHTML=v;h.onfocus=()=>active=h;h.addEventListener('input',()=>save('rxh'+i,h.innerHTML))});
+const keep=()=>heads.forEach((h,i)=>save('rxh'+i,h.innerHTML));
+$('#tools').onmousedown=e=>e.preventDefault();
+$('#tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;const sel=getSelection(),inside=!sel.isCollapsed&&active.contains(sel.anchorNode)&&active.contains(sel.focusNode);
+const px=el=>parseFloat(getComputedStyle(el).fontSize)*.75;
+if(b.dataset.size){const d=+b.dataset.size;if(inside){const r=sel.getRangeAt(0),n=r.startContainer.parentElement,w=document.createElement('span');w.style.fontSize=(px(n)+d)+'pt';const f=r.extractContents();f.querySelectorAll('[style]').forEach(x=>x.style.fontSize='');w.append(f);r.insertNode(w);sel.selectAllChildren(w)}else active.style.fontSize=(px(active)+d)+'pt';if(!inside)save('rxs'+heads.indexOf(active),active.style.fontSize)}
+else{if(!inside){active.focus();sel.selectAllChildren(active)}document.execCommand(b.dataset.cmd)}keep()};
+heads.forEach((h,i)=>{const z=load('rxs'+i);if(z)h.style.fontSize=z});
+const code=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>'23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[x%32]).join('');
+const ymd=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const stamp=()=>$('#when').textContent=new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true});
+function pages(){document.querySelectorAll('.extra').forEach(x=>x.remove());const n=Math.max(0,Math.min(20,parseInt($('#extra').value)||0));
+for(let i=0;i<n;i++){const d=document.createElement('div');d.className='extra';d.innerHTML='<div class="ids"><span>Prescription ID <b></b></span><span>Patient ID <b></b></span><span>Consultation <b></b></span><span></span></div>';const b=d.querySelectorAll('b');['#rxid','#pid','#when'].forEach((q,j)=>b[j].textContent=$(q).textContent);d.querySelector('span:last-child').textContent='Page '+(i+2)+' of '+(n+1);d.append($('#sheet .wm').cloneNode(true));S.append(d)}}
+function fresh(){document.querySelectorAll('.mode input').forEach(x=>x.checked=false);$('#rxid').textContent='TC-RX-'+ymd()+'-'+code(5);$('#pid').textContent='TC-P-'+code(6);stamp();pages()}
+$('#newrx').onclick=fresh;$('#extra').oninput=pages;$('#pid').oninput=pages;$('#when').oninput=pages;
+const opacity=()=>{S.style.setProperty('--wm',$('#op').value/100);save('rxop',$('#op').value)};
+if(load('rxop')!==null)$('#op').value=load('rxop');$('#op').oninput=opacity;opacity();
+addEventListener('beforeprint',()=>{stamp();pages()});
+$('#reset').addEventListener('click',()=>['rxh0','rxh1','rxs0','rxs1','rxop'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}}));
+fresh();
+$('.mode').onchange=e=>{if(e.target.checked)document.querySelectorAll('[data-g="'+e.target.dataset.g+'"]').forEach(x=>x.checked=x===e.target)};
 </script></body></html>
