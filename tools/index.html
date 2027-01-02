@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tools | Thomson Clinic</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+                 "Segoe UI", sans-serif;
+    background: #f5f5f7;
+    color: #1d1d1f;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+}
+
+.subtitle {
+    color: #86868b;
+    font-size: 15px;
+}
+
+.section-title {
+    font-size: 13px;
+    color: #86868b;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.tool {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    background: white;
+    padding: 23px;
+    border-radius: 18px;
+    border: 1px solid #e8e8ed;
+    transition: 0.2s ease;
+}
+
+.tool:hover {
+    transform: translateY(-3px);
+    border-color: #b8b8bd;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+.icon {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #f2f2f7;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.tool h2 {
+    font-size: 17px;
+    margin: 0 0 7px;
+}
+
+.tool p {
+    font-size: 13px;
+    color: #86868b;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.open {
+    display: block;
+    margin-top: 20px;
+    font-size: 13px;
+    color: #0071e3;
+    font-weight: 600;
+}
+
+footer {
+    margin-top: 45px;
+    font-size: 12px;
+    color: #aaa;
+    text-align: center;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>Tools</h1>
+    <div class="subtitle">Thomson Clinic · Internal Utilities</div>
+</header>
+
+<div class="section-title">Available tools</div>
+
+<div class="tools">
+
+    <a class="tool" href="pad.html">
+        <div class="icon">📝</div>
+        <h2>PAD</h2>
+        <p>Prescription and documentation tool.</p>
+        <span class="open">Open tool →</span>
+    </a>
+
+    <a class="tool" href="pad2.html">
+        <div class="icon">📋</div>
+        <h2>PAD 2</h2>
+        <p>Alternative prescription workspace.</p>
+        <span class="open">Open tool →</span>
+    </a>
+
+    <a class="tool" href="gpad.html">
+        <div class="icon">💊</div>
+        <h2>GPAD</h2>
+        <p>Prescription and clinical utility.</p>
+        <span class="open">Open tool →</span>
+    </a>
+
+    <a class="tool" href="qpad.html">
+        <div class="icon">⚡</div>
+        <h2>QPAD</h2>
+        <p>Quick access clinical tool.</p>
+        <span class="open">Open tool →</span>
+    </a>
+
+</div>
+
+<footer>
+    Thomson Clinic · Tools Dashboard
+</footer>
+
+</div>
+
+</body>
+</html>

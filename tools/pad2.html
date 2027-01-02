@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prescription pad, Dr Bishnu Prasad Sahoo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;--ui:#f5f5f7;--card:#fff;--ink:#1d1d1f;--line:#d2d2d7}
+@media(prefers-color-scheme:dark){:root{--ui:#000;--card:#1c1c1e;--ink:#f5f5f7;--line:#38383a}}
+body{background:var(--ui);color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line)}
+.bar h1{font-size:17px}
+button{font:600 14px inherit;font-family:inherit;border:0;border-radius:99px;padding:9px 16px;background:#0071e3;color:#fff;cursor:pointer}
+button.q{background:var(--ui);color:var(--ink)}
+main{display:flex;gap:20px;padding:20px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+aside{width:290px;max-width:100%;background:var(--card);border-radius:18px;padding:6px 16px 14px}
+aside h2{font-size:13px;margin:14px 0 4px;opacity:.6}
+label{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}
+input[type=color]{width:34px;height:26px;border:0;background:none}
+input[type=checkbox]{width:20px;height:20px;accent-color:#34c759}
+.themes{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0}
+.themes button{width:32px;height:32px;padding:0}
+aside p{font-size:12px;opacity:.65;margin:10px 0;line-height:1.4}
+#sheet{width:210mm;height:297mm;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);color:var(--body);box-shadow:0 12px 40px #0003;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[contenteditable]:focus{outline:2px solid #0071e3;border-radius:3px}
+header{display:flex;justify-content:space-between;align-items:flex-start;padding:0 12mm 4mm;border-bottom:.5mm solid var(--rule)}
+.tab{width:42mm;height:3.5mm;background:var(--accent);margin-bottom:6mm;border-radius:0 0 2mm 2mm}
+h3{font-size:23pt;color:var(--name);letter-spacing:-.02em}
+.cred{font-size:9.5pt;line-height:1.5;color:var(--detail)}
+.brand{padding-top:9mm;text-align:right}
+.logo{display:block;width:44mm;height:auto;aspect-ratio:390/115;margin-left:auto}
+.brand div:last-child{font-size:7.5pt;color:var(--detail)}
+b,.lab{color:var(--label);font-weight:600}
+.pt{display:grid;grid-template-columns:2.4fr 1fr 1fr;gap:3mm 5mm;padding:4mm 12mm;font-size:9.5pt;border-bottom:.3mm solid var(--rule)}
+.f{display:flex;gap:2mm;align-items:flex-end}.f i{flex:1;border-bottom:.2mm dotted #999;min-height:4.5mm;font-style:normal}
+.body{flex:1;display:grid;grid-template-columns:52mm 1fr;min-height:0;font-size:10pt}
+.col{display:flex;flex-direction:column;padding:4mm 6mm}
+.col:first-child{padding-left:12mm;border-right:.3mm solid var(--rule)}
+.sec{flex:1}.col:last-child{padding-right:12mm}
+.rx{font:italic 26pt Georgia,serif;color:var(--accent)}
+.sign{align-self:flex-end;width:60mm;border-top:.3mm solid var(--body);text-align:center;font-size:8.5pt;padding-top:1.5mm}
+.plain .pt,.plain .body>.col>*:not(.sign){visibility:hidden}
+.plain .col{border:0}
+.note{padding:2.5mm 12mm;border-top:.3mm solid var(--rule);font-size:7.5pt;line-height:1.45;color:var(--detail)}
+.sos{margin:0 12mm 3mm;padding:2.5mm 4mm;border:.4mm solid var(--sos);border-radius:2.5mm;font-size:8.5pt;line-height:1.5}
+.sos strong{color:var(--sos)}
+footer{background:var(--foot);color:var(--foottext);padding:4mm 12mm;display:flex;justify-content:space-between;gap:4mm;font-size:8.5pt}
+@page{size:A4;margin:0}
+@media print{.bar,aside{display:none}body{background:none}main{display:block;padding:0}#sheet{zoom:1!important;box-shadow:none}}
+.side{display:flex;gap:4mm;align-items:flex-start;padding-top:7mm}.side .brand{padding-top:2mm}.side .logo{width:41mm}.qr{text-align:center;font-size:7pt;color:var(--detail)}.qr svg{display:block;width:22mm;height:22mm;margin:0 auto}
+.web{font-size:12pt;font-weight:600;color:var(--label);margin-bottom:1.5mm}label.qr{display:flex;width:22mm;height:22mm;padding:0;border:0;justify-content:center;align-items:center;cursor:pointer;font-size:7pt}#qrimg:not([hidden]){width:100%;height:100%;object-fit:contain;background:#fff}#qrhint:not([hidden]){border:.3mm dashed var(--rule);height:100%;display:flex;align-items:center;padding:1mm}@media print{#qrhint{display:none!important}}
+.mark{display:flex;align-items:flex-end;justify-content:flex-end}.mark .logo{margin:0}.com{font:19pt/1 "Times New Roman",Georgia,serif;color:var(--logo);margin:0 0 .9mm -.6mm}.plain .pt{border:0}.plain .body .sign{visibility:hidden}
+.wa{display:flex;justify-content:flex-end;align-items:center;gap:1.5mm;font-size:9.5pt;font-weight:600;margin:1mm 0;color:var(--detail)}.wa svg{width:4mm;height:4mm}
+.ids{display:flex;justify-content:space-between;padding:2.5mm 12mm;font-size:8.5pt;color:var(--detail);border-bottom:.2mm solid var(--rule)}
+.sos{margin-bottom:8mm}label:has(#c8),label:has(#c9){display:none}
+#sheet,.extra{position:relative}.extra{width:210mm;height:297mm;overflow:hidden;background:var(--paper);color:var(--body);margin-top:16px;box-shadow:0 12px 40px #0003;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.wm{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);display:flex;align-items:flex-end;opacity:var(--wm,.07);pointer-events:none}.wm .logo{width:135mm;margin:0}.wm span{font:62pt/1 "Times New Roman",Georgia,serif;color:var(--logo);margin-bottom:3mm}
+.tools{display:flex;gap:6px}.tools button{padding:7px 11px}#extra{width:60px;font:inherit}
+@media print{#pages{zoom:1!important}.extra{margin:0;box-shadow:none;break-before:page}#sheet,.extra{height:296.8mm}}
+.mode{padding:2mm 12mm;border-bottom:.2mm solid var(--rule);font-size:8.5pt}.mode>div{display:flex;align-items:center;gap:5mm;min-height:6mm}.mode b{width:32mm}.mode label{display:flex;justify-content:flex-start;gap:1.5mm;padding:0;border:0;font-size:inherit}.mode input{width:3.5mm;height:3.5mm;accent-color:var(--accent)}.mode em{height:4mm;border-left:.2mm solid var(--rule)}.mode i{width:40mm;min-height:4.5mm;font-style:normal;border-bottom:.2mm dotted #999;margin-left:-3mm}
+.mark{cursor:pointer}.custom .com,.custom .wm span{display:none}.custom .mark .logo{width:auto;aspect-ratio:auto;max-width:55mm;max-height:22mm}.custom .wm .logo{width:auto;aspect-ratio:auto;max-width:135mm;max-height:120mm}
+.mark .logo{width:50mm;aspect-ratio:auto}.wm .logo{width:160mm;aspect-ratio:auto}
+img.logo[hidden]{display:none!important}#logohint:not([hidden]){display:flex;width:45mm;height:18mm;align-items:center;justify-content:center;font-size:7pt;border:.3mm dashed var(--rule)}@media print{#logohint{display:none!important}}
+.awp{display:flex;flex-direction:column;padding:11mm 11mm 7mm;line-height:1.35}
+.awi{flex:1;display:flex;flex-direction:column;min-height:0}
+.awi h2{font-size:22pt;letter-spacing:-.025em;color:var(--name)}
+.sub{font-size:10pt;color:var(--detail);margin:1mm 0 5mm}
+.awg{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.awc{--t:#0071e3;border-radius:4.5mm;padding:3.5mm 4mm;background:color-mix(in srgb,var(--body) 4.5%,var(--paper))}
+.awc h4{display:flex;gap:2.5mm;align-items:center;font-size:10.5pt;margin-bottom:2mm}
+.awc svg{flex:none;width:7mm;height:7mm;padding:1.3mm;border-radius:2mm;background:var(--t);fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.awc ul{list-style:none;font-size:7.8pt;line-height:1.6;color:var(--detail)}
+.awc li b{color:var(--body)}
+.awf{margin-top:auto;border-radius:4.5mm;padding:3.5mm 5mm;background:var(--foot);color:var(--foottext);font-size:9pt;text-align:center;line-height:1.55}
+.awf b{color:inherit}
+.awn{text-align:right;font-size:7.5pt;color:var(--detail);margin-top:2mm}
+</style>
+<meta name="robots" content="noindex, follow">
+</head><body>
+<div class="bar"><h1>Prescription pad</h1><div><button class="q" id="reset">Reset</button> <button onclick="print()">Save as PDF</button></div></div>
+<main>
+<aside>
+<h2>Name and designation</h2><div class="tools" id="tools"><button class="q" data-cmd="bold"><b>B</b></button><button class="q" data-cmd="italic"><i>I</i></button><button class="q" data-cmd="underline"><u>U</u></button><button class="q" data-size="-1">A−</button><button class="q" data-size="1">A+</button></div><p>Tap the name or designation, or select some words, then use these buttons.</p>
+<h2>Pages and watermark</h2><label>Extra blank pages<input type="number" id="extra" min="0" max="20" value="0"></label><label>Watermark opacity<input type="range" id="op" min="0" max="30" value="7"></label><label>Next patient<button class="q" id="newrx">New IDs</button></label>
+<h2>Clinic logo</h2><div class="tools"><button class="q" id="logoup">Upload logo</button></div><p>Used in the header and the watermark. A PNG with a transparent or white background works best.</p>
+<h2>Themes</h2><div class="themes" id="themes"></div>
+<h2>Colors</h2><div id="colors"></div>
+<h2>Layout</h2><label>Section headings<input type="checkbox" id="guides"></label>
+<p>Tap any text on the page to edit it. In the print window, choose Save as PDF, paper A4, margins None, and turn on Background graphics.</p>
+</aside>
+<div id="pages"><div id="sheet" class="plain"><div class="wm"><img class="logo" alt=""></div>
+<header><div><div class="tab"></div>
+<h3 contenteditable>Dr Bishnu Prasad Sahoo</h3>
+<div class="cred" contenteditable>MBBS, MD (Psychiatry), AIIMS Bhubaneswar<br>Consultant Psychiatrist, ESI Hospital, Bhubaneswar<br>Life Ordinary Member, Indian Psychiatric Society<br>Regd. No. OCMR-23307</div></div>
+<div class="side"><label class="qr" title="Upload QR image"><input type="file" accept="image/*" id="qrin" hidden><img id="qrimg" alt="Profile QR code" hidden><span id="qrhint">Tap to upload QR</span></label><div class="brand"><div class="mark" title="Tap to upload clinic logo"><input type="file" accept="image/*" id="logoin" hidden><img class="logo" alt="Clinic logo" hidden><span id="logohint">Tap to upload logo</span></div><div class="wa"><svg fill="#25D366" role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>WhatsApp</title><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span contenteditable>+91-9438-450-966</span></div><div contenteditable>Mental Health and Neuroscience eClinic</div></div></div></header><div class="ids"><span>Prescription ID <b id="rxid"></b></span><span>Patient ID <b id="pid" contenteditable></b></span><span>Consultation <b id="when" contenteditable></b></span></div><div class="mode"><div><b>This visit</b><label><input type="checkbox" data-g="now">Online</label><label><input type="checkbox" data-g="now">In-person</label><em></em><label><input type="checkbox" data-g="type">First consultation</label><label><input type="checkbox" data-g="type">Follow-up</label></div></div>
+<div class="pt" id="pt"></div>
+<div class="body">
+<div class="col"><div class="sec"><b contenteditable>Chief complaints</b></div><div class="sec"><b contenteditable>History / follow-up</b></div><div class="sec"><b contenteditable>O/E</b></div><div class="sec"><b contenteditable>MSE</b></div><div class="sec"><b contenteditable>Diagnosis</b></div></div>
+<div class="col"><div style="flex:5"><span class="rx">Rx</span></div><div class="sec"><b contenteditable>Non-pharmacological advice</b></div><div class="sec"><b contenteditable>Investigations</b></div><div style="height:22mm"><b contenteditable>Review after</b></div><div class="sign" contenteditable>Signature and date<br>Dr Bishnu Prasad Sahoo</div></div>
+</div>
+<div class="note" contenteditable><b>Declaration:</b> For online consultations, this prescription is based on information provided by the patient or attendant, without physical verification. Take medicines only as prescribed; do not stop, change or share them without medical advice. Valid in India only. Not valid for medico-legal use.</div>
+<div class="sos" contenteditable><strong>Psychiatric emergency:</strong> If there are thoughts of suicide or self-harm, violence, severe agitation or confusion, or a serious medicine reaction, do not wait for an online reply. Keep someone with the patient and go to the nearest hospital emergency department.<br><strong>Tele-MANAS (24×7, free): 14416 or 1800-891-4416. Emergency: 112. Ambulance: 108.</strong></div>
+
+</div>
+</div></main>
+<script>
+const $=s=>document.querySelector(s),S=$('#pages');
+['Name','Age / Sex','Date','Address','Weight','UHID'].forEach(n=>$('#pt').insertAdjacentHTML('beforeend',`<div class="f"><span class="lab" contenteditable>${n}</span><i contenteditable></i></div>`));
+const K=['accent','name','detail','logo','label','body','rule','sos','foot','foottext','paper'],
+N=['Accent bar and Rx','Doctor name','Credentials','Clinic logo','Labels and headings','Body text','Divider lines','Emergency box','Footer band','Footer text','Paper'],
+T=[['#1f2a78','#0b0f4d','#3a3f55','#0b0f4d','#1f2a78','#1d1d1f','#c5c9dc','#b3261e','#0b0f4d','#ffffff','#ffffff'],
+['#00797a','#06393b','#3d5152','#06393b','#00696a','#1d1d1f','#bfd8d8','#b3261e','#06494b','#ffffff','#ffffff'],
+['#515154','#1d1d1f','#424245','#1d1d1f','#1d1d1f','#1d1d1f','#d2d2d7','#8a1c16','#1d1d1f','#ffffff','#ffffff'],
+['#4f46e5','#1e1b4b','#45436a','#1e1b4b','#4f46e5','#1d1d1f','#d6d5f7','#b3261e','#312e81','#ffffff','#ffffff'],
+['#2f6b4f','#143326','#3f5449','#143326','#2f6b4f','#1d1d1f','#cadfd3','#b3261e','#1c4532','#ffffff','#ffffff'],
+['#8b3a78','#3b1534','#5a4155','#3b1534','#8b3a78','#1d1d1f','#e6cfe0','#b3261e','#4a1c42','#ffffff','#ffffff'],
+['#0369a1','#0c2d48','#3c5366','#0c2d48','#0369a1','#1d1d1f','#c7dded','#b3261e','#0c4a6e','#ffffff','#ffffff'],
+['#a8456b','#4a1628','#624550','#4a1628','#a8456b','#1d1d1f','#efd0da','#b3261e','#6b2139','#ffffff','#ffffff']];
+let c=[...T[0]];
+try{const v=JSON.parse(localStorage.getItem('rxc'));if(v)c=v}catch(e){}
+function tint(){let own=window.ownLogo;try{own=own||localStorage.getItem('rxlogo')}catch(e){}document.getElementById('pages').classList.add('custom');document.querySelectorAll('img.logo').forEach(i=>{if(own)i.src=own;i.hidden=!own});document.getElementById('logohint').hidden=!!own}
+function paint(){tint();K.forEach((k,i)=>{S.style.setProperty('--'+k,c[i]);$('#c'+i).value=c[i]});try{localStorage.setItem('rxc',JSON.stringify(c))}catch(e){}}
+N.forEach((n,i)=>{$('#colors').insertAdjacentHTML('beforeend',`<label>${n}<input type="color" id="c${i}"></label>`);$('#c'+i).oninput=e=>{c[i]=e.target.value;paint()}});
+T.forEach((t,i)=>{const b=document.createElement('button');b.style.background=t[0];b.title=b.ariaLabel=['Navy','Teal','Graphite','Indigo','Forest','Plum','Ocean','Rose'][i];b.onclick=()=>{c=[...t];paint()};$('#themes').append(b)});
+$('#guides').onchange=e=>$('#sheet').classList.toggle('plain',!e.target.checked);
+$('#reset').onclick=()=>{try{localStorage.removeItem('rxc')}catch(e){}location.reload()};
+const fit=()=>S.style.zoom=Math.min(1,(innerWidth-24)/794);
+addEventListener('resize',fit);fit();paint();
+function showQR(u){$('#qrimg').src=u;$('#qrimg').hidden=false;$('#qrhint').hidden=true}
+const keepImg=(k,u)=>{try{localStorage.setItem(k,u)}catch(e){alert('This browser could not save the image. You will need to upload it again next time.')}};
+$('#qrin').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,900/Math.max(im.width,im.height)),v=document.createElement('canvas');v.width=im.width*k;v.height=im.height*k;v.getContext('2d').drawImage(im,0,0,v.width,v.height);const u=v.toDataURL();showQR(u);keepImg('rxqr',u)};im.src=r.result};r.readAsDataURL(f);e.target.value=''};
+try{const u=localStorage.getItem('rxqr');if(u)showQR(u)}catch(e){}
+
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},load=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const heads=[$('header h3'),$('.cred')];let active=heads[0];
+heads.forEach((h,i)=>{const v=load('rxh'+i);if(v)h.innerHTML=v;h.onfocus=()=>active=h;h.addEventListener('input',()=>save('rxh'+i,h.innerHTML))});
+const keep=()=>heads.forEach((h,i)=>save('rxh'+i,h.innerHTML));
+$('#tools').onmousedown=e=>e.preventDefault();
+$('#tools').onclick=e=>{const b=e.target.closest('button');if(!b)return;const sel=getSelection(),inside=!sel.isCollapsed&&active.contains(sel.anchorNode)&&active.contains(sel.focusNode);
+const px=el=>parseFloat(getComputedStyle(el).fontSize)*.75;
+if(b.dataset.size){const d=+b.dataset.size;if(inside){const r=sel.getRangeAt(0),n=r.startContainer.parentElement,w=document.createElement('span');w.style.fontSize=(px(n)+d)+'pt';const f=r.extractContents();f.querySelectorAll('[style]').forEach(x=>x.style.fontSize='');w.append(f);r.insertNode(w);sel.selectAllChildren(w)}else active.style.fontSize=(px(active)+d)+'pt';if(!inside)save('rxs'+heads.indexOf(active),active.style.fontSize)}
+else{if(!inside){active.focus();sel.selectAllChildren(active)}document.execCommand(b.dataset.cmd)}keep()};
+heads.forEach((h,i)=>{const z=load('rxs'+i);if(z)h.style.fontSize=z});
+const code=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>'23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[x%32]).join('');
+const ymd=()=>{const d=new Date();return d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')};
+const stamp=()=>$('#when').textContent=new Date().toLocaleString('en-IN',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true});
+
+/* Awareness page: always the last page */
+const card=(color,title,icon,list)=>`<div class="awc" style="--t:${color}"><h4><svg viewBox="0 0 24 24">${icon}</svg>${title}</h4><ul>${list.split('|').map(x=>{const [a,m]=x.split(':');return `<li><b>${a}</b>: ${m}</li>`}).join('')}</ul></div>`;
+const awStart='<h2>Your mind matters</h2><div class="sub">Conditions we treat and help we offer, in simple words.</div><div class="awg">'
++card('#0071e3','Child and adolescent','<circle cx="12" cy="12" r="9"/><path d="M8 14q4 4 8 0M9 9h.01M15 9h.01"/>','ADHD:restless, distracted, acts without thinking|Autism:differences in talking and relating|Intellectual disability:slow development|Learning disorder:trouble reading or maths|Conduct problems:anger, defiance, fighting|Anxiety:fears, school refusal|Tics:sudden repeated movements or sounds|Bedwetting:after the expected age')
++card('#5856d6','Adult psychiatry','<circle cx="12" cy="7" r="4"/><path d="M4 21c0-10 16-10 16 0"/>','Depression:lasting sadness, no interest|Anxiety and panic:worry, racing heart|OCD:repeated thoughts and checking|Bipolar disorder:very high and low moods|Schizophrenia:hearing voices, strong suspicion|PTSD:distress after a frightening event|Somatic symptoms:body complaints with stress|Personality difficulties:repeated life conflicts')
++card('#34a853','Geriatric (old age) psychiatry','<circle cx="10" cy="5" r="3"/><path d="M10 8v7l-3 6M10 15l3 6M10 11l7 2v8"/>','Dementia:memory loss that affects daily life|Mild memory problems:early forgetfulness|Delirium:sudden confusion, needs urgent care|Late-life depression:low mood, withdrawal|Anxiety:constant worry or fear|Late-onset psychosis:new suspicion or voices|Behaviour changes:agitation, wandering|Caregiver stress:support for the family')
++card('#ff9500','Addiction psychiatry','<path d="M9 15l6-6M7 11l-3 3a4 4 0 006 6l3-3M11 7l3-3a4 4 0 016 6l-3 3"/>','Alcohol:craving, loss of control, withdrawal|Tobacco:smoking and chewing|Cannabis:ganja and bhang use|Opioids:brown sugar, painkiller misuse|Sedatives:sleeping pill dependence|Inhalants:sniffing glue or solvents|Gambling:betting that is hard to stop|Gaming and phone use:harms study or work')
++card('#ff2d55','Perinatal psychiatry','<path d="M12 20S3 15 3 8.5C3 4 9 2 12 6c3-4 9-2 9 2.500C21 15 12 20 12 20z"/>','Pregnancy depression:low mood while expecting|Postpartum depression:sadness after birth|Postpartum psychosis:confusion, urgent care|Anxiety:intense worry about the baby|Perinatal OCD:unwanted frightening thoughts|Birth trauma:distress after a hard delivery|Pregnancy loss:grief and low mood|Medicine planning:safety in pregnancy and feeding')
++card('#30507a','Sleep disorders','<path d="M20 15A9 9 0 019 4a9 9 0 1011 11z"/>','Insomnia:hard to fall or stay asleep|Oversleeping:very sleepy in the day|Sleep apnoea:loud snoring, breathing pauses|Body clock problems:sleeping at wrong times|Nightmares:frightening, repeated dreams|Sleepwalking:walking or talking in sleep|Restless legs:urge to move the legs at night')
++card('#af52de','Sexual health and dysfunctions','<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>','Erectile dysfunction:trouble with erection|Premature ejaculation:climax too early|Delayed ejaculation:climax very late or absent|Low desire:little interest in sex|Arousal and orgasm problems:in women|Painful sex:pain or muscle tightening|Dhat syndrome:worry about semen loss|Couple concerns:intimacy and communication')
++card('#00a3a3','Counselling and therapy','<path d="M4 5h16v11H10l-5 4v-4H4z"/>','CBT:changes unhelpful thoughts and habits|Supportive psychotherapy:being heard and guided|Behaviour therapy:step-by-step practice|Motivational therapy:readiness to quit|Family and couple therapy:better understanding|Parent training:managing child behaviour|Relaxation and mindfulness:calming skills|Psychoeducation:understanding the illness')
++'</div><div class="awf"><b>These problems are common and treatable. Asking for help is a strong first step.</b><br>Tele-MANAS (free, 24×7): 14416 or 1800-891-4416. Emergency: 112. Ambulance: 108.</div>';
+let awHtml=load('rxaw2')||awStart;
+function awPage(no){const d=document.createElement('div');d.className='extra awp';d.innerHTML=`<div class="awi" contenteditable></div><div class="awn">Page ${no} of ${no}</div>`;const i=d.firstChild;i.innerHTML=awHtml;i.oninput=()=>{awHtml=i.innerHTML;save('rxaw2',awHtml)};return d}
+
+function pages(){document.querySelectorAll('.extra').forEach(x=>x.remove());const n=Math.max(0,Math.min(20,parseInt($('#extra').value)||0));
+for(let i=0;i<n;i++){const d=document.createElement('div');d.className='extra';d.innerHTML='<div class="ids"><span>Prescription ID <b></b></span><span>Patient ID <b></b></span><span>Consultation <b></b></span><span></span></div>';const b=d.querySelectorAll('b');['#rxid','#pid','#when'].forEach((q,j)=>b[j].textContent=$(q).textContent);d.querySelector('span:last-child').textContent='Page '+(i+2)+' of '+(n+2);d.append($('#sheet .wm').cloneNode(true));S.append(d)}S.append(awPage(n+2))}
+function fresh(){document.querySelectorAll('.mode input').forEach(x=>x.checked=false);$('#rxid').textContent='TC-RX-'+ymd()+'-'+code(5);$('#pid').textContent='TC-P-'+code(6);stamp();pages()}
+$('#newrx').onclick=fresh;$('#extra').oninput=pages;$('#pid').oninput=pages;$('#when').oninput=pages;
+const opacity=()=>{S.style.setProperty('--wm',$('#op').value/100);save('rxop',$('#op').value)};
+if(load('rxop')!==null)$('#op').value=load('rxop');$('#op').oninput=opacity;opacity();
+addEventListener('beforeprint',()=>{stamp();pages()});
+$('#reset').addEventListener('click',()=>['rxh0','rxh1','rxs0','rxs1','rxop','rxaw2'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}}));
+fresh();
+$('.mode').onchange=e=>{if(e.target.checked)document.querySelectorAll('[data-g="'+e.target.dataset.g+'"]').forEach(x=>x.checked=x===e.target)};
+$('#logoup').onclick=()=>$('#logoin').click();
+$('.mark').onclick=e=>{if(e.target.id!=='logoin')$('#logoin').click()};
+$('#logoin').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),v=document.createElement('canvas');v.width=im.width*k;v.height=im.height*k;v.getContext('2d').drawImage(im,0,0,v.width,v.height);window.ownLogo=v.toDataURL();keepImg('rxlogo',window.ownLogo);tint();pages()};im.src=r.result};r.readAsDataURL(f);e.target.value=''};
+
+</script></body></html>
